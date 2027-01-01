@@ -1,0 +1,1953 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{longtable,booktabs,array}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xurl}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{plain}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\title[Two versus four cycles]{Two versus four cycles across a
+boundary invisible to polynomial tests}
+
+\author{Yitzchak Shmalo}
+
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim
+Benin School of Computer Science and Engineering, The Hebrew University
+of Jerusalem, Jerusalem, Israel. Work done while in research partnership
+with Axia (BRAG Research Partnership).}
+
+\date{December 2026}
+
+\subjclass[2020]{34C07, 34C23, 14P10, 03D15}
+
+\keywords{quadratic vector field, limit cycle, period annulus,
+multiple cycle, semialgebraic set, real computation}
+
+\begin{document}
+
+\begin{abstract}
+For each real $m>3$ we give a quadratic vector field with two centers
+at which a real analytic hypersurface of fields with three distinct
+periodic orbits accumulates. One of the three orbits is double.
+The two local sides of the hypersurface have exactly two and four
+periodic orbits, respectively, all hyperbolic. Every nonempty open
+part of the hypersurface is Zariski dense in the twelve coefficients,
+and no nonzero analytic germ at the field with two centers vanishes
+on the approaching hypersurface. Consequently the fields with fewer
+than four limit cycles do not form a countable union of semialgebraic
+sets, even locally. We also determine the least sizes of two finite
+lists of balls on which polynomial sign tests of prescribed degrees
+must make errors.
+\end{abstract}
+
+\maketitle
+\thispagestyle{plain}
+
+\section{Introduction}\label{sec:intro}
+
+A quadratic vector field can have three limit cycles about one
+equilibrium and a fourth about another \cite{CW,Shi}. Yu and Han
+\cite[arXiv v1, Theorem~4.1]{YH} obtained at least four cycles by perturbing
+quadratic integrable systems with two centers. We consider how the
+count changes across a particular surface of fields with a multiple
+cycle and what the geometry of this surface implies for counting
+cycles from the coefficients.
+
+Fix a real parameter \phantomsection\label{nt:m}$m>3$.
+Write \phantomsection\label{nt:b}$b=3/(3m+1)$,
+\phantomsection\label{nt:C}$C=mb$ and
+\phantomsection\label{nt:A}$A=(m+1)b$.
+The two exponents used below are
+\phantomsection\label{nt:r}$r=m/(m+1)$ and
+\phantomsection\label{nt:d}$d=2/(m+1)$.
+In the planar coordinates
+\phantomsection\label{nt:xy}$(x,y)$, let
+\phantomsection\label{nt:Vm}$V_m$ be the quadratic field
+\begin{equation}\label{eq:reference}
+ V_m(x,y)=\bigl(-(1+Ax)y,\ x+bx^2-Cy^2\bigr).
+\end{equation}
+Its centers are \phantomsection\label{nt:rightcenter}$(0,0)$
+and \phantomsection\label{nt:leftcenter}$(-1/b,0)$.
+We call their continuations the right and left equilibria,
+respectively. A limit cycle is counted once, regardless of its
+multiplicity.
+
+\begin{theorem}\label{thm:main}
+For each fixed $m>3$, every neighborhood of $V_m$ in the space of
+real planar vector fields of degree at most two contains a connected
+real analytic hypersurface patch accumulating at $V_m$ with the
+following properties.
+\begin{enumerate}
+\item On the patch there are exactly three distinct periodic orbits.
+An ordinary double orbit and a simple orbit surround the right
+equilibrium, and a simple orbit surrounds the left equilibrium.
+\item On the two local sides the numbers of periodic orbits, in
+right-left order, are $(1,1)$ and $(3,1)$. All these orbits are
+hyperbolic.
+\item Every nonempty relatively open part of the patch is Zariski
+dense in the twelve coefficients. No nonzero real analytic germ at
+$V_m$ vanishes on the approaching patch.
+\end{enumerate}
+\end{theorem}
+
+The hypersurface need not extend analytically through $V_m$.
+The cycle counts concern the patch and its two specified local
+sides. The theorem gives no general bound on the number of limit
+cycles of a quadratic vector field.
+
+Ilyashenko \cite[Theorem~1]{I} proved a nonsemialgebraicity theorem
+for the locus of equations having a limit cycle of prescribed minimum
+multiplicity. It applies in particular to double cycles of quadratic
+equations. His proof relates the question to the transcendence of
+a curve. Here a curve of critical values of a return variation gives
+a boundary between two specified total counts. To obtain a statement
+about the total count we must also exclude periodic orbits away from
+the ovals giving those critical values.
+
+Perko \cite{Perko} proved that surfaces of double limit cycles in families of
+planar systems are analytic. Theorem~\ref{thm:main} says that such a
+surface among quadratic fields can fail to lie in any algebraic hypersurface,
+near a point where the field is integrable.
+Gra\c{c}a and Zhong \cite{GZ} studied the number of periodic orbits in the
+setting of computable analysis. There the number can be computed uniformly on the
+structurally stable fields of a disk, and is not computable in general.
+Theorem~\ref{thm:decision} concerns a different model, where
+the coefficients are exact real numbers and the obstruction comes from the
+shape of the locus of double cycles.
+
+There is a direct comparison with the quadratic hemicycles of
+Mar\'in and Villadelprat \cite[arXiv v1]{MV}. Introduce the coordinates
+\phantomsection\label{nt:barx}$\bar x=Ay/2$ and
+\phantomsection\label{nt:bary}$\bar y=(1+Ax)/2$.
+With \phantomsection\label{nt:a0}$a_0=-2r$ and
+\phantomsection\label{nt:b0}$b_0=d$, equation
+\eqref{eq:reference} becomes
+\begin{equation}\label{eq:hemicycle}
+ \begin{split}
+ \dot{\bar x}
+    &=\frac{b_0-2}{4}+(1-b_0)\bar y
+      +a_0\bar x^2+b_0\bar y^2,\\
+ \dot{\bar y}&=-2\bar x\bar y.
+ \end{split}
+\end{equation}
+This is their equation (7). In particular
+$a_0-b_0+2=0$, $-2<a_0<-3/2$ and $a_0\ne-1$.
+The parameters belong to the region
+\phantomsection\label{nt:K1}$K_1$ of their Theorem~C.
+Their Theorems~B and~C give cyclicity two for each outer boundary
+and three for the two outer boundaries together. The cycles of
+Theorem~\ref{thm:main} arise from regular ovals. We show that along
+the perturbations used here no cycles escape towards either outer
+boundary.
+
+For another comparison, the change
+$(\bar x,\bar y)\mapsto(\bar x,1/2-\bar y)$ puts
+\eqref{eq:hemicycle} in the form of equation (2) of Coll, Li and
+Prohens \cite{CLP}, with their parameters
+\phantomsection\label{nt:ell}$\ell=a_0$ and
+\phantomsection\label{nt:kclp}$k=b_0-1$.
+Their theorem in Section~2 treats $\ell=-1/2$.
+Our range is $-2<\ell<-3/2$. The full version of that work is
+\cite{CLPfull}. Liu \cite{Liu} studied the two period annuli at
+$\ell=-3/2$, that is at $m=3$, which is excluded here.
+For another family of quadratic fields, the sets of parameters with
+at least two, or with at least three, limit cycles define the real
+exponential function \cite{Sh}.
+
+The density assertion has the following consequence for exact
+real computation.
+
+\begin{theorem}\label{thm:decision}
+In any open ball about $V_m$, neither the fields with fewer than
+four limit cycles nor the fields with exactly three limit cycles
+form a countable union of semialgebraic sets. The same assertions
+hold in the three-dimensional affine space defined in
+Section~\ref{sec:model}, with the relative topology.
+
+A Blum--Shub--Smale machine with real constants, field operations
+and comparisons cannot semidecide either set on the corresponding
+input domain. It cannot decide whether there are at least four
+limit cycles.
+\end{theorem}
+
+Section~\ref{sec:model} gives the perturbations and the first
+variation. Section~\ref{sec:right} treats the right period annulus
+and the transcendence of the critical values.
+Section~\ref{sec:global} treats the left annulus and excludes cycles
+at the centers and at infinity. Section~\ref{sec:fold} proves
+Theorem~\ref{thm:main}. Section~\ref{sec:decision} proves
+Theorem~\ref{thm:decision} and gives sharp finite statements for
+polynomial tests on open sets of hyperbolic cycles. For one affine
+test the two least list sizes are 26 and 14.
+
+\section{Model}\label{sec:model}
+
+Write \phantomsection\label{nt:real}$\mathbb R$ for the real field.
+Identify the coefficient space
+\phantomsection\label{nt:E}$E$ with
+\phantomsection\label{nt:R12}$\mathbb R^{12}$ by using the
+monomials $1,x,y$, \phantomsection\label{nt:xsquare}$x^2$,
+$xy,y^2$ in each component, in that order.
+Use the Euclidean norm
+\phantomsection\label{nt:norm}$\|\cdot\|$ in these coordinates.
+A pair \phantomsection\label{nt:counts}$(i,j)$ of counts gives
+the number $i$ about the right equilibrium and the number $j$
+about the left one. A simple periodic orbit has a simple zero of
+the return displacement. An ordinary double orbit has a zero of
+order two with nonzero derivative in a transverse parameter.
+
+Let \phantomsection\label{nt:W}$W$ denote a linear family of
+velocities with parameter space
+\phantomsection\label{nt:R3}$\mathbb R^3$.
+Its parameters are the common linear coefficient
+\phantomsection\label{nt:a}$a$ and the quadratic parameters
+\phantomsection\label{nt:u}$u$ and
+\phantomsection\label{nt:v}$v$. The family is
+\begin{equation}\label{eq:W}
+ W(a,u,v)=
+ \left(ax-\frac{u+v}{3}x^2-uy^2,\
+       ay+\frac{2(u+v)}{3}xy\right).
+\end{equation}
+The coordinate velocities are independent. The affine space in
+Theorem~\ref{thm:decision} is
+\phantomsection\label{nt:slice}$V_m+W(\mathbb R^3)$.
+Write \phantomsection\label{nt:W1}$W_1$ and
+\phantomsection\label{nt:W2}$W_2$ for the first and second
+components of $W$.
+
+Put \phantomsection\label{nt:p}$p=1-r=b/A$,
+\phantomsection\label{nt:B}$B=u+Ab\,a$ and
+\phantomsection\label{nt:D0}$D_0=v+(3m+1)B$.
+We shall use $v=1$. With \phantomsection\label{nt:Asquare}$A^2$
+the square of the reference coefficient, define the height
+\phantomsection\label{nt:h}$h=A^2a/2$ and slope
+\phantomsection\label{nt:s}$s=-B$.
+The velocities used in the construction satisfy
+\begin{equation}\label{eq:range}
+ h>0,\qquad \frac14<s<1.
+\end{equation}
+In particular $1+B>0$ and $D_0<0$.
+
+\begin{lemma}\label{lem:geometry}
+All sufficiently close fields have just two finite equilibria,
+both of index one. Each periodic orbit surrounds one of them and
+meets the line through the two equilibria exactly twice, once on
+the intervening segment and once on an exterior ray.
+\end{lemma}
+
+\begin{proof}
+The homogeneous quadratic part of $V_m$ is
+$(-Axy,bx^2-Cy^2)$. Its components do not vanish simultaneously
+on the unit circle. The same positive lower bound for its norm,
+up to a factor of two, holds for sufficiently close fields.
+Their equilibria therefore stay in a fixed disk.
+
+Solving \eqref{eq:reference} gives the two equilibria stated in
+the introduction. The alternative $1+Ax=0$ gives
+$\dot y=-C(y^2+A^{-2})$, which has no zero. The determinants of
+the linearizations at the two equilibria are $1$ and $m$.
+The implicit function theorem and compactness give exactly two
+equilibria for nearby fields.
+
+The index of a periodic orbit is one, so exactly one equilibrium
+lies inside. On the joining line the normal component of the vector
+field is a polynomial of degree two with simple zeros at the two
+equilibria. This follows at the reference field from $x+bx^2$ and
+persists under perturbation. Its sign on the middle segment is
+opposite to its common sign on the two exterior rays.
+
+Every intersection of an orbit with the line is transverse.
+Orient the Jordan curve by the flow. In the order along the line
+the directions of crossing alternate, since the line alternately
+enters and leaves the bounded component. The three successive
+intervals of constant sign therefore permit at most three crossings.
+The number is even, and the middle segment joins an inside
+equilibrium to an outside one. There are exactly two crossings,
+in the stated positions.
+\end{proof}
+
+The reference field has first integral
+\phantomsection\label{nt:I}$I=A^2(x^2+y^2)|1+Ax|^{-2r}$ and
+integrating factor
+\phantomsection\label{nt:mu}$\mu=|1+Ax|^{-2r}/(1+Ax)$.
+Indeed, writing \phantomsection\label{nt:grad}$\nabla$ for the
+planar gradient, we have
+\begin{equation}\label{eq:first}
+ \nabla I=2A^2\mu\bigl((V_m)_2,-(V_m)_1\bigr).
+\end{equation}
+The integral tends to infinity at the separating line and at
+infinity. Its only critical points in the two half-planes are the
+nondegenerate minima at their centers. Each half-plane is filled,
+apart from its center, by regular ovals. To see that each level
+is connected, start with a small oval at the minimum and use the
+flow of $\nabla I/\|\nabla I\|^2$ between any two regular levels
+above it. Properness on the half-plane gives this flow throughout
+the intervening compact region.
+
+Write \phantomsection\label{nt:T}$T$ for a regular value of $I$
+in the half-plane under consideration. For a perturbation of scale
+\phantomsection\label{nt:epsilon}$\epsilon$ in the direction $W$,
+the first variation of the change in $I$ on return for
+$V_m+\epsilon W$ equals
+\[
+ 2A^2\oint_{I=T}\mu(W_1\,dy-W_2\,dx).
+\]
+In fact the derivative of $I$ along the perturbed field is
+$\epsilon\nabla I\cdot W$, so differentiation of the return
+integral at zero uses only the unperturbed orbit. Green's theorem
+makes the variation, up to the orientation sign, $2A^2$ times
+the integral over the interior of the weighted divergence.
+
+With \phantomsection\label{nt:div}$\operatorname{div}$ denoting
+planar divergence, direct differentiation gives
+\begin{equation}\label{eq:flux}
+ \begin{split}
+ \operatorname{div}(\mu W)
+ &=\frac{|1+Ax|^{-2r}}{(1+Ax)^2}\\
+ &\quad{}\cdot
+ \left(2a+(2A-3)ax+(u+v)x^2+3uy^2\right).
+ \end{split}
+\end{equation}
+Here we have used $\operatorname{div}W=2a$ and $(1+2r)A=3$.
+
+On a regular transversal, changing from $I$ to a local coordinate
+with nonvanishing derivative multiplies the variation by a
+nonvanishing analytic factor. We use this freedom to normalize
+the return variations.
+
+\section{The right period annulus}\label{sec:right}
+
+On the right put \phantomsection\label{nt:q}$q=Ax$,
+\phantomsection\label{nt:zeta}$\zeta=q(1+q)^{-r}$ and
+\phantomsection\label{nt:eta}$\eta=Ay(1+q)^{-r}$.
+The map $q\mapsto\zeta$ has derivative
+$(1+pq)(1+q)^{-r-1}>0$ on $q>-1$ and maps this interval onto
+$\mathbb R$. The oval interior becomes the disk whose squared
+coordinate contributions are
+\phantomsection\label{nt:zetasquare}$\zeta^2$ and
+\phantomsection\label{nt:etasquare}$\eta^2$, with
+$\zeta^2+\eta^2<T$.
+
+Put \phantomsection\label{nt:t}$t=T/4$ and denote the uniform
+mean over this disk by
+\phantomsection\label{nt:average}$\langle\cdot\rangle_t$.
+In terms of the analytic inverse
+\phantomsection\label{nt:qinv}$q(\zeta)$, the weight
+\phantomsection\label{nt:K}$K$ is given by
+\[
+ K(\zeta)=\frac{(1+q)^{2r-1}}{1+pq},
+ \qquad q=q(\zeta).
+\]
+It is positive and real analytic on the real line.
+
+\subsection{The two moments}
+
+Define the first moment
+\phantomsection\label{nt:X}$X(t)=
+\tfrac14\langle(\zeta^2+3\eta^2)K(\zeta)\rangle_t$ and the
+second moment
+\phantomsection\label{nt:Y}$Y(t)=
+\tfrac14\langle\zeta^2K(\zeta)\rangle_t$.
+For each positive integer \phantomsection\label{nt:n}$n$,
+the coefficient of the power \phantomsection\label{nt:tn}$t^n$
+in the first moment will be $c_n/n$, where
+\phantomsection\label{nt:cn}$c_n$ is the product coefficient
+\[
+ c_n=\frac{\prod_{k=1}^{2n-2}(k-dn)}{((n-1)!)^2}.
+\]
+We take the \phantomsection\label{nt:empty}empty product to be one.
+Write \phantomsection\label{nt:Ln}$L(\alpha)=
+(\alpha-1/2)/(\alpha+1)$ for the rational function giving the
+ratio of the moment coefficients.
+
+\begin{lemma}\label{lem:moments}
+The functions $X,Y$ are real analytic on $[0,\infty)$.
+After multiplication by a positive factor the right return
+variation is
+\begin{equation}\label{eq:variation}
+ A^2a/2+BX(t)+vY(t).
+\end{equation}
+The expansions at zero are
+\begin{equation}\label{eq:series}
+ X(t)=\sum_{n\ge1}\frac{c_n}{n}t^n,\qquad
+ Y(t)=\sum_{n\ge1}\frac{c_n}{n}L(n)t^n.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The Jacobian of the inverse change of variables is
+$(1+q)^{2r+1}/(A^2(1+pq))$. After division by a common positive
+factor, the flux in \eqref{eq:flux} is the disk mean of
+\begin{equation}\label{eq:disk}
+ \begin{split}
+ &A^2a\,\frac{2+(1-2r)q}{(1+q)(1+pq)}\\
+ &\qquad{}+(u+v)\zeta^2K(\zeta)+3u\eta^2K(\zeta).
+ \end{split}
+\end{equation}
+The right oval is oriented counterclockwise. We may divide this
+mean by four.
+
+Write \phantomsection\label{nt:coeff}$[z^j]$ for extraction of
+the Taylor coefficient of degree
+\phantomsection\label{nt:jcoeff}$j\ge0$. For an analytic function
+\phantomsection\label{nt:Jcoeff}$J$ near zero, a change of variables in the coefficient integral
+gives
+\begin{equation}\label{eq:coefficient}
+ [\zeta^j]J(q(\zeta))
+ =[q^j]J(q)(1+pq)(1+q)^{rj-1}.
+\end{equation}
+Indeed
+$\zeta^{-j-1}d\zeta
+=q^{-j-1}(1+pq)(1+q)^{rj-1}dq$.
+
+For real \phantomsection\label{nt:gamma}$\gamma$ and integers $j\ge0$, the generalized binomial
+coefficient \phantomsection\label{nt:binom}$\binom{\gamma}{j}$
+is the descending product of $j$ factors starting at $\gamma$,
+divided by $j!$. Taking $j=2n-2$ in \eqref{eq:coefficient}
+gives the coefficient of
+\phantomsection\label{nt:zetapowerlow}$\zeta^{2n-2}$ in $K$,
+\begin{equation}\label{eq:Kcoeff}
+ [\zeta^{2n-2}]K
+ =\binom{2n-2-dn}{2n-2}
+ =\frac{c_n}{\binom{2n-2}{n-1}}.
+\end{equation}
+
+For the first fraction in \eqref{eq:disk}, the coefficient of
+\phantomsection\label{nt:zetapower}$\zeta^{2n}$ is
+\[
+ \begin{split}
+ &[q^{2n}](2+(1-2r)q)(1+q)^{2nr-2}\\
+ &\qquad{}=
+ \frac{d(n+1)}{2n-1}\binom{2n-2-dn}{2n-2}.
+ \end{split}
+\]
+This follows by applying
+\[
+ \binom{\gamma}{j}
+ =\frac{\gamma-j+1}{j}\binom{\gamma}{j-1}
+\]
+twice. The constant coefficient is two.
+
+Integration in polar coordinates with angular variable
+\phantomsection\label{nt:theta}$\theta$ gives
+\[
+ \langle\zeta^{2n}\rangle_t
+   =\frac{\binom{2n}{n}}{n+1}t^n,\qquad
+ \langle\eta^2\zeta^{2n-2}\rangle_t
+   =\frac{\langle\zeta^{2n}\rangle_t}{2n-1}.
+\]
+For example the angular mean of $\cos^{2n}\theta$ is
+$4^{-n}\binom{2n}{n}$ by expansion in complex exponentials.
+The radial integral supplies the factor $(4t)^n/(n+1)$.
+Subtracting adjacent angular moments gives the second identity.
+
+Combining these coefficient formulas with the definitions of
+$X$ and $Y$ gives \eqref{eq:series}. The mean of the first
+fraction in \eqref{eq:disk} is $2+2dX=2+4pX$. Thus one quarter
+of the disk mean in \eqref{eq:disk} is
+\[
+ A^2a/2+(u+pA^2a)X+vY,
+\]
+as asserted since $pA^2=Ab$.
+
+All the means are real analytic at positive $t$ by rescaling to
+the unit disk and using the analytic inverse $q(\zeta)$ on a
+neighborhood of the compact interval of integration. At zero the
+odd powers integrate to zero, so the expansions are convergent
+power series in $t$. The identities obtained near zero therefore
+hold along the whole positive axis.
+\end{proof}
+
+\subsection{The slope at the two endpoints}
+
+A prime denotes differentiation with respect to the argument.
+Write \phantomsection\label{nt:Xprime}$X'$ and
+\phantomsection\label{nt:Yprime}$Y'$ for the derivatives of the
+two moments with respect to $t$. The moment slope is
+\phantomsection\label{nt:S}$S(t)=Y'(t)/X'(t)$, with derivative
+\phantomsection\label{nt:Sprime}$S'(t)$.
+
+\begin{lemma}\label{lem:slope}
+The function $X$ increases from zero to infinity and $X'(t)>0$.
+The slope satisfies
+\begin{equation}\label{eq:slope}
+ \begin{split}
+ S(0)&=\frac14,\qquad
+ S'(0)=\frac{(1-2d)(2-2d)}4>0,\\
+ S(t)&<1,\qquad
+ \lim_{t\to\infty}S(t)=\frac1{3m+1}.
+ \end{split}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the arcsine density on $[-1,1]$ with integration variable
+\phantomsection\label{nt:zarcsine}$z$, squared coordinate
+\phantomsection\label{nt:zsquare}$z^2$ and normalizing constant
+\phantomsection\label{nt:pi}$\pi$. Its moments and \eqref{eq:Kcoeff} give
+\begin{equation}\label{eq:arcsine}
+ X'(t)=\frac1\pi\int_{-1}^1
+          \frac{K(2\sqrt t\,z)}{\sqrt{1-z^2}}\,dz>0.
+\end{equation}
+Indeed the coefficient of $t^{n-1}$ in the integral, including
+the factor $1/\pi$, is $c_n$. Analytic continuation on the
+positive axis proves the identity.
+
+Put \phantomsection\label{nt:g}$g(t)=tX'(t)$.
+Comparing coefficients in \eqref{eq:series} gives
+\begin{equation}\label{eq:diff}
+ tY'+Y=tX'-X/2,\qquad (1-S)g=Y+X/2.
+\end{equation}
+The disk integrals defining $X,Y$ are positive for $t>0$, so
+$S<1$. The first two coefficients,
+\phantomsection\label{nt:c1}$c_1=1$ and
+\phantomsection\label{nt:c2}$c_2=(1-2d)(2-2d)$,
+give the values at zero in \eqref{eq:slope}.
+
+For the other endpoint put
+\phantomsection\label{nt:U}$U=(1+q)^{-1/(m+1)}$.
+Then \phantomsection\label{nt:Upower}$U^{m+1}=(1+q)^{-1}$ and
+\[
+ U^{m+1}+\zeta U=1,\qquad
+ K(\zeta)=\frac{(m+1)U^2}{1+mU^{m+1}}.
+\]
+We write \phantomsection\label{nt:asym}$\sim$ when the quotient
+of two functions tends to one in the indicated limit.
+As $\zeta\to+\infty$, $U\sim1/\zeta$ and
+$K(\zeta)\sim(m+1)\zeta^{-2}$.
+As $\zeta\to-\infty$, $U\sim|\zeta|^{1/m}$.
+With growth exponent
+\phantomsection\label{nt:alpha}$\alpha=(m+1)/(2m)>1/2$,
+this gives
+\[
+ K(\zeta)\sim\frac{m+1}{m}|\zeta|^{2\alpha-2}
+ \qquad(\zeta\to-\infty).
+\]
+In particular $K(\zeta)$ is bounded above by a constant times
+$(1+|\zeta|)^{2\alpha-2}$.
+
+Multiplying \eqref{eq:arcsine} by $t^{1-\alpha}$, we obtain
+an integrand dominated for $t\ge1$ by a constant times
+$|z|^{2\alpha-2}/\sqrt{1-z^2}$, an integrable function.
+The negative half of the integral has a strictly positive limit
+and the positive half has limit zero. Denote the resulting
+positive constant by \phantomsection\label{nt:kappa}$\kappa$.
+Thus
+\[
+ X'(t)\sim\kappa t^{\alpha-1},\qquad
+ X(t)\sim\frac{\kappa}{\alpha}t^\alpha.
+\]
+Integration of \eqref{eq:diff} gives
+\[
+ Y(t)=X(t)-\frac{3}{2t}\int_0^t X(w)\,dw.
+\]
+Consequently $Y/X\to L(\alpha)$ and $g/X\to\alpha$.
+The second identity of \eqref{eq:diff} now yields
+$S\to L(\alpha)=1/(3m+1)$.
+\end{proof}
+
+\subsection{Transcendence of the critical values}\label{sec:trans}
+
+\phantomsection\label{nt:complex}Write $\mathbb C$ for the complex field.
+The logarithmic singularity used below is off the positive real
+axis. All the return variations in the construction are taken on
+the positive axis.
+
+\begin{lemma}\label{lem:trans}
+The functions $X,Y$ satisfy no nonzero polynomial relation over
+$\mathbb C$. On any interval where $S'\ne0$, the critical-value
+curve
+\[
+ s=S(t),\qquad h=sX(t)-Y(t)
+\]
+satisfies no nonzero polynomial relation in $s,h$.
+\end{lemma}
+
+\begin{proof}
+Set \phantomsection\label{nt:e}$e=2-d$ and
+\phantomsection\label{nt:D}$D=d^de^e$.
+Euler's reflection formula for the gamma function
+\phantomsection\label{nt:Gamma}$\Gamma$ applied to the product
+defining $c_n$ gives
+\[
+ c_n=\frac{\Gamma(en-1)\Gamma(dn)}
+            {\pi\Gamma(n)^2}\sin(\pi dn).
+\]
+At integral $dn$ the formula follows by continuity, or directly
+from the product.
+
+We use \phantomsection\label{nt:O}$O(\cdot)$ for a bound by a
+constant times the indicated quantity in the stated limit.
+Stirling's formula, with the factor
+\phantomsection\label{nt:epower}$e^{3/2}=(2-d)^{3/2}$
+and an error of order \phantomsection\label{nt:nminus}$n^{-2}$
+inside the parentheses, gives
+\begin{equation}\label{eq:stirling}
+ c_n=\frac{D^n\sin(\pi dn)}{\pi\sqrt d\,e^{3/2}}
+       \left(\frac1n+O(n^{-2})\right).
+\end{equation}
+Here the parameter $e$ is independent of $n$.
+
+Let \phantomsection\label{nt:t0}$t_0=D^{-1}\exp(-i\pi d)$,
+where \phantomsection\label{nt:imag}$i^2=-1$.
+Since $g=\sum_{n\ge1}c_nt^n$, along the radius
+$\rho t_0$ with \phantomsection\label{nt:rho}$0<\rho<1$ we have
+\[
+ \begin{split}
+ g(\rho t_0)
+  &=\frac{1}{2\pi i\sqrt d\,e^{3/2}}
+       \sum_{n\ge1}
+       \frac{\rho^n(1-\exp(-2\pi i dn))}{n}
+       +O(1).
+ \end{split}
+\]
+The error is bounded by a convergent series. The sum with the
+oscillating factor stays bounded as $\rho\uparrow1$ since
+$\exp(-2\pi i d)\ne1$. The other sum equals $-\log(1-\rho)$.
+In particular $|g(\rho t_0)|$ tends to infinity at logarithmic
+rate.
+
+The series for $X$ converges absolutely at $t_0$. Denote its value
+by \phantomsection\label{nt:Xstar}$X_*$.
+Integrating the bound for $g(\rho t_0)/\rho$ near $\rho=1$ gives
+\[
+ X(\rho t_0)-X_*
+   =O\bigl((1-\rho)|\log(1-\rho)|\bigr).
+\]
+Suppose a nonzero polynomial in $X,g$ vanishes. Remove its
+largest common factor that is a power of $X-X_*$. The remaining
+polynomial still vanishes, since $X$ is nonconstant.
+Its specialization at $X_*$ is a nonzero polynomial in the
+second argument. Replacing $X(\rho t_0)$ by $X_*$ changes its
+value by at most a constant times $|X(\rho t_0)-X_*|$ times a
+fixed power of $1+|g(\rho t_0)|$. This tends to zero.
+A nonzero polynomial evaluated at an argument tending to infinity
+in modulus cannot tend to zero. This proves algebraic independence
+of $X,g$.
+
+If $Y$ were algebraic over $\mathbb C(X)$, implicit
+differentiation of its irreducible polynomial in characteristic
+zero would make $dY/dX=S$ algebraic over the same field.
+By \eqref{eq:diff}, $g=(Y+X/2)/(1-S)$ would also be algebraic,
+a contradiction.
+
+Finally, along a regular critical-value arc,
+\[
+ \frac{dh}{ds}=X,\qquad Y=sX-h.
+\]
+If $h$ were algebraic over $\mathbb C(s)$, both $X$ and $Y$
+would be algebraic over that field and hence algebraically
+dependent over $\mathbb C$. An identity on an open subarc
+continues along the analytic moment curve. This contradicts
+the first assertion.
+\end{proof}
+
+\section{The left annulus and exclusion of other orbits}
+\label{sec:global}
+
+\subsection{The left period annulus}\label{sec:left}
+
+\begin{lemma}\label{lem:left}
+For the velocities \eqref{eq:W} with $v=1$ and
+\eqref{eq:range}, the first return variation on the left
+annulus has precisely one zero, and that zero is simple.
+\end{lemma}
+
+\begin{proof}
+Put \phantomsection\label{nt:w}$w=-(1+Ax)>0$ and
+\phantomsection\label{nt:Q}$Q(w)=(1+w)w^{-r}$.
+The squared turning level is
+\phantomsection\label{nt:Qsquare}$Q^2=Q(w)^2$.
+The left oval has vertical endpoints above a given $w$ at
+\[
+ Ay=\pm w^r\sqrt{T-Q(w)^2}.
+\]
+Since $Q'=p(w-m)w^{-r-1}$, the minimum value
+\phantomsection\label{nt:Qmin}$Q(m)=(1+m)m^{-r}$ is attained
+at $m$.
+
+Integrating \eqref{eq:flux} in $y$ introduces the weight
+\phantomsection\label{nt:wpower}$w^{-2-r}$. Dropping a fixed
+nonzero factor gives
+\[
+ \begin{split}
+ \int_{Q^2<T}&w^{-2-r}\sqrt{T-Q^2}\\
+ &{}\cdot\bigl[
+ A^2a\{1+2r+(2r-1)w\}\\
+ &\qquad{}+(u+v)(1+w)^2+uw^{2r}(T-Q^2)
+ \bigr]\,dw.
+ \end{split}
+\]
+The integral of the derivative of $w^{-p}(T-Q^2)^{3/2}$ is
+zero, as the endpoint values vanish. Thus the last term in
+brackets can be replaced under the integral by
+$-3u(1+w)(w-m)$.
+
+Denote the resulting quadratic polynomial in the integrand by
+\phantomsection\label{nt:P}$P(w)$. The integral and the
+polynomial are
+\begin{equation}\label{eq:left}
+ \begin{split}
+ &\int_{Q^2<T}w^{-2-r}\sqrt{T-Q^2}\,P(w)\,dw,\\
+ P(w)&=(1+w)\{v(1+w)+u(1+3m-2w)\}\\
+ &\qquad{}+A^2a\{1+2r+(2r-1)w\}.
+ \end{split}
+\end{equation}
+The endpoint values are
+\phantomsection\label{nt:P0}$P(0)=D_0<0$ and
+\phantomsection\label{nt:Pm}$P(m)=(m+1)^2(v+B)>0$.
+
+For $Q>Q(m)$ let
+\phantomsection\label{nt:wminus}$w_-(Q)<m$ and
+\phantomsection\label{nt:wplus}$w_+(Q)>m$ denote the two
+inverse branches of $Q(w)$. Changing variables on each branch
+gives the paired density
+\phantomsection\label{nt:density}$J(Q)$, apart from the
+positive factor $1/p$, where
+\[
+ J(Q)=
+ \frac{P(w_+)}{w_+(w_+-m)}
+ -\frac{P(w_-)}{w_-(w_--m)}.
+\]
+In fact \eqref{eq:left} becomes
+\[
+ \frac1p\int_{Q(m)}^{\sqrt T}J(Q)\sqrt{T-Q^2}\,dQ.
+\]
+Partial fractions give
+\[
+ J(Q)=\frac{w_+-w_-}{m w_+w_-}
+ \left\{P(0)+P(m)
+  \frac{w_+w_-}{(w_+-m)(m-w_-)}\right\}.
+\]
+Both factors $w_+/(w_+-m)$ and $w_-/(m-w_-)$ decrease strictly
+as $Q$ increases. Their product decreases from infinity to zero.
+Thus $J$ changes sign once, from positive to negative.
+
+The integral is positive near its minimum energy. For large $Q$,
+$w_-\sim Q^{-1/r}$ and $w_+\to\infty$, so
+$J(Q)\sim P(0)Q^{1/r}/m$. The positive part of the integral is
+$O(\sqrt T)$, whereas integration on
+$\sqrt T/2<Q<3\sqrt T/4$ gives a negative contribution of order
+$T^{1+1/(2r)}$. Hence a zero exists.
+
+At a zero the derivative in $T$ is obtained by multiplying
+the integrand by $1/(2(T-Q^2))$. The upper endpoint term
+vanishes and the differentiated kernel is integrable. At the
+lower endpoint the inverse branches have an integrable
+square-root singularity. The multiplier is strictly increasing
+in $Q$. Subtracting its value at the sign change of $J$ from
+the multiplier leaves the derivative integral unchanged at a
+zero and makes the integrand negative on both sides of the
+sign change. Every zero therefore has strictly negative
+derivative. There can be only one.
+\end{proof}
+
+\subsection{The centers}
+
+Write \phantomsection\label{nt:lambda}$\lambda\in E$ for the
+full coefficient increment from $V_m$. The direction of
+$\lambda$ may vary in all twelve coordinates. We use
+\phantomsection\label{nt:Wprime}$W'$ for a velocity in $E$
+near one of the velocities $W$ of Lemma~\ref{lem:left}.
+
+\begin{lemma}\label{lem:center}
+Fix $W$ as in Lemma~\ref{lem:left}. There are neighborhoods
+of both centers which contain no nontrivial small return zeros
+for $V_m+\epsilon W'$ when $W'$ is sufficiently close to $W$
+and $\epsilon>0$ is sufficiently small.
+\end{lemma}
+
+\begin{proof}
+Let \phantomsection\label{nt:traceR}$\operatorname{tr}'_R$
+and \phantomsection\label{nt:traceL}$\operatorname{tr}'_L$
+denote the directional derivatives of the traces at the continued
+right and left equilibria, respectively, in direction $W$.
+They are
+\begin{equation}\label{eq:trace}
+ \operatorname{tr}'_R=2a,\qquad
+ \operatorname{tr}'_L=-\frac{B+v}{b^2m}.
+\end{equation}
+To compute them, observe that
+$\operatorname{div}(\mu V_m)=0$ on both half-planes.
+At a zero of $V_m+\epsilon W$ its trace is consequently
+$\epsilon\operatorname{div}(\mu W)/\mu$ at that zero.
+Substituting the reference equilibria in \eqref{eq:flux}
+gives \eqref{eq:trace}. This computation includes the motion
+of the equilibria. The two derivatives are strictly positive
+and strictly negative, respectively.
+
+Translate the equilibrium to the origin and use a fixed
+transversal ray in linear coordinates in which the linear
+part at the reference point is a rotation. The angular speed
+stays bounded away from zero for small radii and nearby
+parameters. The radial equation with angle as independent
+variable is analytic in the radius and parameters and vanishes
+at radius zero. The return displacement is divisible by the
+radius and also by $\epsilon$, because the reference return
+is the identity.
+
+At zero radius the resulting quotient at $\epsilon=0$ is
+the derivative of the linear return multiplier. For a linear
+focus with trace \phantomsection\label{nt:tau}$\tau$ and
+imaginary part of the eigenvalues of modulus
+\phantomsection\label{nt:Omega}$\Omega$, the multiplier is
+$\exp(\pi\tau/\Omega)$. Its derivative here is a positive
+multiple of the corresponding trace derivative. Continuity
+now proves the uniform exclusion.
+\end{proof}
+
+\subsection{A saddle passage}
+
+We next estimate the effect of the parameters on a passage
+near a saddle. Only first derivatives in the parameters will
+be needed.
+
+\begin{lemma}\label{lem:passage}
+Use local saddle coordinates
+\phantomsection\label{nt:Us}$U$ and
+\phantomsection\label{nt:Vs}$V$ in a fixed box.
+Suppose that the directed passage has equations
+\[
+ \dot U=U,\qquad \dot V=-V B_1(U,V,\lambda),
+\]
+where the contraction rate
+\phantomsection\label{nt:B1}$B_1$ is smooth with bounded
+first derivatives and has a common positive lower bound
+\phantomsection\label{nt:beta}$\beta$.
+
+Let the incoming point be $(z,1)$ with incoming coordinate
+\phantomsection\label{nt:zpass}$z>0$, and take $U=1$ as
+the outgoing section. Suppose that the incoming distance
+\phantomsection\label{nt:omega}$\omega>0$ satisfies
+$z=\omega k(\omega,\lambda)$, where the transport factor
+\phantomsection\label{nt:k}$k(\omega,\lambda)$ extends smoothly
+to $\omega=0$ on a compact parameter neighborhood and is bounded
+above and bounded away from zero. In particular
+$\partial_\lambda\log k$ is uniformly bounded.
+With decay factor \phantomsection\label{nt:omegapower}$\omega^\beta$,
+the outgoing coordinate
+\phantomsection\label{nt:Vout}$V_{\rm out}$ satisfies
+\begin{equation}\label{eq:passage}
+ \begin{split}
+ V_{\rm out}&=O(\omega^\beta),\\
+ \partial_\lambda V_{\rm out}
+     &=O\bigl(\omega^\beta(1+|\log\omega|)\bigr)
+ \end{split}
+\end{equation}
+uniformly as $\omega$ decreases to zero.
+\end{lemma}
+
+\begin{proof}
+The passage time \phantomsection\label{nt:tpass}$t$ is
+\phantomsection\label{nt:passagetime}$\log(1/z)$ and
+$V(t)\le\exp(-\beta t)$. At fixed $z$, put
+\phantomsection\label{nt:R}$R=\partial_\lambda\log V$
+on the passage. Here
+\phantomsection\label{nt:partial}$\partial_\lambda$
+denotes differentiation with respect to the full coefficient
+increment. Then
+\[
+ \dot R=-V(\partial_V B_1)R-\partial_\lambda B_1,\qquad
+ R(0)=0.
+\]
+The integral of the absolute value of the coefficient of $R$
+is uniformly bounded by $\sup|\partial_V B_1|/\beta$.
+Variation of constants gives $|R(t)|\le c(1+t)$ with a
+uniform constant \phantomsection\label{nt:cpass}$c>0$.
+Multiplication by $V$ at the exit gives the logarithmic
+estimate at fixed $z$.
+
+For differentiation in $\log z$ at fixed time the forcing is
+$-U\partial_U B_1$, since $U=z\exp(t)$. Its integral is bounded
+by $\sup|\partial_U B_1|$, because $\int U\,dt=1-z$ over
+the passage. Differentiation of the exit time adds a bounded
+term to the logarithmic derivative. Thus
+\[
+ \partial_{\log z}V_{\rm out}=O(z^\beta).
+\]
+At fixed $\omega$, the identity
+$\partial_\lambda\log z=\partial_\lambda\log k$ and the uniform
+bound on this derivative give \eqref{eq:passage} by the chain rule.
+\end{proof}
+
+\subsection{The exterior sections}
+
+\begin{lemma}\label{lem:escape}
+For the same directions as in Lemma~\ref{lem:center}, the
+exterior crossings of periodic orbits stay at bounded distance.
+The bound is uniform in the two exterior rays, the nearby
+directions and sufficiently small positive $\epsilon$.
+\end{lemma}
+
+\begin{proof}
+Use the moving line of Lemma~\ref{lem:geometry} as a section.
+On either exterior ray take $\omega$ to be the reciprocal of
+distance along the ray from the adjacent equilibrium. Follow
+the orbit forwards and backwards up to its first meeting with
+the middle segment. Denote the two meeting coordinates by
+\phantomsection\label{nt:Fplus}$F_+(\omega,\lambda)$ and
+\phantomsection\label{nt:Fminus}$F_-(\omega,\lambda)$,
+using a smooth common coordinate on that segment. Write
+\phantomsection\label{nt:Fpm}$F_\pm$ for these half-return maps,
+with the upper sign for forward time.
+A periodic orbit with this exterior crossing requires
+$F_+=F_-$.
+
+We describe the passages for small $\omega$. In the chart
+\phantomsection\label{nt:xi}$\xi=x/y$,
+\phantomsection\label{nt:zeta1}$\zeta_1=1/y$
+at the upper vertical direction, the square
+\phantomsection\label{nt:xisquare}$\xi^2=x^2/y^2$ enters the
+reference equations after a time change,
+\begin{equation}\label{eq:chart}
+ \begin{split}
+ \dot\xi&=-(1+\xi^2)(b\xi+\zeta_1),\\
+ \dot\zeta_1&=\zeta_1(C-b\xi^2-\xi\zeta_1).
+ \end{split}
+\end{equation}
+Indeed differentiation of $x/y$ and $1/y$ in
+\eqref{eq:reference} followed by multiplication by $1/y$
+gives \eqref{eq:chart}. At the lower vertical direction
+one reverses the directed passage as necessary. The two
+eigenvalues in \eqref{eq:chart} at the saddle are $-b,C$.
+Infinity is the invariant line $\zeta_1=0$.
+
+There are no other singular directions on the intervening
+arcs at infinity. In fact the angular component of the
+homogeneous quadratic part on the unit circle is
+$bx(x^2+y^2)$, which vanishes only at the vertical directions.
+The arcs on both sides are therefore regular up to the saddle
+boxes. The finite transverse separatrix at the reference field
+is \phantomsection\label{nt:separator}$1+Ax=0$ and crosses
+the middle segment transversely. All the regular parts of the
+passages persist by smooth dependence of a flow between
+transverse sections.
+
+The invariant manifolds of the hyperbolic saddles depend
+smoothly on the parameters. Straighten them locally, with
+infinity as the stable axis of the directed passage.
+Before changing time the equations have the form
+$\dot U=U b_1$ and $\dot V=-V b_2$, with positive rates
+\phantomsection\label{nt:b1}$b_1$ and
+\phantomsection\label{nt:b2}$b_2$ after shrinking the box.
+Dividing by $b_1$ gives the form of Lemma~\ref{lem:passage},
+with a common positive lower bound for $B_1=b_2/b_1$.
+The incoming regular transport extends smoothly to $\omega=0$
+as a local diffeomorphism of transversals carrying infinity to
+infinity. Its transverse coordinate is therefore
+$z=\omega k(\omega,\lambda)$, with $k$ smooth and positive
+also at $\omega=0$. On a smaller compact parameter neighborhood
+$k$ is bounded away from zero and $\partial_\lambda\log k$
+is uniformly bounded. The outgoing regular transport is smooth
+down to $V_{\rm out}=0$.
+
+Write \phantomsection\label{nt:splus}$s_+(\lambda)$ and
+\phantomsection\label{nt:sminus}$s_-(\lambda)$ for the
+intercepts of the two transverse separatrices on the middle
+segment. Write \phantomsection\label{nt:spm}$s_\pm$ for these
+intercepts in the same order as the half-return maps.
+Applying Lemma~\ref{lem:passage} and the chain rule to the
+regular transports gives
+\begin{equation}\label{eq:halfmaps}
+ \begin{split}
+ F_\pm(\omega,\lambda)
+   &=s_\pm(\lambda)+O(\omega^\beta),\\
+ \partial_\lambda F_\pm(\omega,\lambda)
+   &=\partial_\lambda s_\pm(\lambda)
+        +O\bigl(\omega^\beta(1+|\log\omega|)\bigr).
+ \end{split}
+\end{equation}
+There are only four directed passages, so the bounds can be
+taken uniform for both exterior rays.
+
+We calculate the splitting derivative. On the reference
+separatrix $\dot y=-C(y^2+A^{-2})$.
+Let \phantomsection\label{nt:Z}$Z$ denote the first variation
+of $1+Ax$ along either separatrix in direction $W$.
+Using $y$ as independent variable gives
+\begin{equation}\label{eq:split}
+ \frac{dZ}{dy}-\frac{yZ}{r(y^2+A^{-2})}
+       =-\frac{AW_1(-1/A,y)}{C(y^2+A^{-2})}.
+\end{equation}
+The integrating factor is
+\phantomsection\label{nt:splitfactor}$(y^2+A^{-2})^{-1/(2r)}$.
+Smooth motion of the saddle and its transverse invariant
+manifold in the compactified chart gives $Z=O(1+|y|)$
+at the corresponding infinite end. Since $1/r>1$, the
+product with the integrating factor tends to zero there.
+
+Integrating \eqref{eq:split} from the two ends to $y=0$
+shows that the difference of the two intercept derivatives
+is a nonzero constant times the integral of $AW_1(-1/A,y)$
+against the weight
+\phantomsection\label{nt:splitweight}$(y^2+A^{-2})^{-1-1/(2r)}$
+on $\mathbb R$.
+For this weight the mean of $y^2$ is $m/A^2$.
+Indeed the integral of the derivative of
+$y(y^2+A^{-2})^{-1/(2r)}$ vanishes, giving
+\[
+ \begin{split}
+ &(1/r-1)\int_{\mathbb R}
+ y^2(y^2+A^{-2})^{-1-1/(2r)}\,dy\\
+ &\qquad{}=A^{-2}\int_{\mathbb R}
+ (y^2+A^{-2})^{-1-1/(2r)}\,dy.
+ \end{split}
+\]
+By \eqref{eq:W} the weighted mean of $AW_1$ is
+\[
+ -a-\frac{u+v}{3A}-\frac{mu}{A}
+       =-\frac{D_0}{3A}\ne0.
+\]
+Changing to the moving middle section preserves nonvanishing
+of the difference, since the two reference intercepts agree
+and the crossing is transverse.
+
+For each exterior ray, $F_+(\omega,0)=F_-(\omega,0)$ by
+the reference period annulus. Hence
+\leavevmode\phantomsection\label{nt:thetaint}%
+\[
+ \begin{split}
+ &\frac{F_+(\omega,\epsilon W')-F_-(\omega,\epsilon W')}
+             {\epsilon}\\
+ &\qquad{}=
+ \int_0^1\partial_\lambda(F_+-F_-)
+       (\omega,\theta\epsilon W')[W']\,d\theta.\qquad(0\le\theta\le1)
+ \end{split}
+\]
+By \eqref{eq:halfmaps} and the nonzero splitting derivative,
+this stays bounded away from zero for $\omega$ sufficiently
+small, $W'$ near $W$ and $\epsilon>0$ sufficiently small.
+This excludes exterior crossings beyond a common bound.
+
+To see that this excludes all escaping orbits, suppose that a sequence of
+periodic orbits left every compact set. Their exterior crossings are
+bounded, so a subsequence of these crossings converges. A limiting
+crossing at a center is excluded by Lemma~\ref{lem:center}
+and the local return there. Every other limiting crossing
+belongs to a regular reference oval. Continuous dependence
+through its full return keeps the corresponding orbit segment
+in a fixed compact set. Lemma~\ref{lem:geometry} makes that
+return the full period of a periodic orbit. This contradicts
+escape.
+\end{proof}
+
+\begin{corollary}\label{cor:compact}
+Fix a velocity satisfying the hypotheses of
+Lemma~\ref{lem:left} for which the right variation has
+finitely many zeros. Choose small disjoint isolating intervals
+for the zeros in the two annuli. For sufficiently close
+velocities in $E$ and sufficiently small positive scale, every
+periodic orbit has its return zero in one of these intervals.
+A simple zero persists uniquely.
+\end{corollary}
+
+\begin{proof}
+Remove the neighborhoods of the centers and the exterior
+parts excluded by Lemmas~\ref{lem:center} and~\ref{lem:escape}.
+The remaining intervals of the exterior sections are compact.
+Analytic dependence of the flow gives return displacements
+there which, divided by $\epsilon$, extend analytically
+through zero. On the complement of the isolating intervals
+their values at zero scale are bounded away from zero.
+This remains true under small changes of the scale and
+velocity. The implicit function theorem applies at each
+simple zero.
+\end{proof}
+
+\section{The fold and its density}\label{sec:fold}
+
+Use \phantomsection\label{nt:x0}$x_0=X(t)$ as coordinate
+and write \phantomsection\label{nt:f}$f(x_0)=Y(t)$.
+By Lemma~\ref{lem:slope} this is a real analytic coordinate
+on the positive axis and extends regularly to zero.
+We also write $S=f'$ when using this coordinate.
+For a slope $s$ define the height function
+\phantomsection\label{nt:Hs}$H_s(x_0)=sx_0-f(x_0)$.
+
+\begin{lemma}\label{lem:fold}
+There is an open interval of slopes $1/4<s<1$ and a
+positive analytic function $h_+(s)$ on it such that
+\[
+ H_s(x_0)=h_+(s)
+\]
+has exactly one double and one simple positive solution.
+For nearby heights below $h_+(s)$ there are three simple
+positive solutions, and for nearby heights above it there
+is one. The graph of $h_+$ satisfies no nonzero polynomial
+relation on any open subinterval.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:slope}, $S$ has an attained global maximum
+\phantomsection\label{nt:M}$M\in(1/4,1)$.
+Choose a maximizer
+\phantomsection\label{nt:xstar}$x_*>0$.
+The function is nonconstant and analytic. At this maximum
+the first nonconstant Taylor term has even degree and negative
+coefficient. Thus $S$ increases immediately to its left and
+decreases immediately to its right, with nonvanishing
+derivatives off $x_*$ on these small intervals.
+
+The function \phantomsection\label{nt:HM}$H_M(x_0)=Mx_0-f(x_0)$
+is strictly increasing from zero to
+infinity, since its derivative is nonnegative with isolated
+zeros and has positive limit. In particular the height
+\phantomsection\label{nt:hstar}$h_*=H_M(x_*)>0$ is attained
+only at $x_*$. Choose a small closed interval about $x_*$
+inside the two monotonicity ranges. For $(s,h)$ sufficiently
+near $(M,h_*)$, the equation $H_s=h$ has no solution outside
+this interval. On a bounded complement this follows from
+compactness. On the unbounded part it follows from a common
+eventual positive lower bound on $s-S$ and the value at a
+fixed large endpoint.
+
+For $s<M$ close enough to $M$, the two points in the
+interval where $S=s$ are regular. In increasing order they
+give a strict maximum with height
+\phantomsection\label{nt:hplus}$h_+(s)$ and a strict minimum
+with height \phantomsection\label{nt:hminus}$h_-(s)$
+of $H_s$. The heights are different because $H_s$ decreases
+strictly between these points. At the two fixed endpoints of
+the interval the heights remain respectively below and above
+both critical heights. Counting intersections on the three
+monotonicity intervals proves the assertions about solutions.
+The implicit function theorem gives analytic critical heights,
+and Lemma~\ref{lem:trans} proves the last assertion.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=1cm,font=\small]
+ \draw[->] (0,0)--(7.4,0) node[right]{$x_0$};
+ \draw[->] (0,0)--(0,3.3) node[above]{$H_s(x_0)$};
+ \draw[thick] (0,0) .. controls (0.9,1.7) and (1.5,2) .. (2.2,2)
+   .. controls (3,2) and (3.2,1.2) .. (4.1,1.2)
+   .. controls (5,1.2) and (5.6,2) .. (6.6,3.1);
+ \draw[dashed] (0,2)--(7,2) node[right]{$h_+(s)$};
+ \draw[dotted] (0,1.6)--(7,1.6); \draw[dotted] (0,2.5)--(7,2.5);
+ \node[left] at (0,1.6) {$3$}; \node[left] at (0,2) {$2$}; \node[left] at (0,2.5) {$1$};
+\end{tikzpicture}
+\caption{Schematic graph of $H_s$ for a slope $s$ slightly below $M$. The
+numbers on the left count the solutions of $H_s=h$ at the three heights. The
+solutions become periodic orbits about the right equilibrium, and one
+further orbit surrounds the left equilibrium.}
+\label{fig:fold}
+\end{figure}
+
+\subsection{The hypersurface in coefficient space}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose a point on the upper critical graph of
+Lemma~\ref{lem:fold}. Complete the coordinate velocities of
+\eqref{eq:W} to a basis of $E$ by nine fixed vectors
+\phantomsection\label{nt:Zi}$Z_i$, $1\le i\le9$.
+Write \phantomsection\label{nt:z}$z=(z_1,\ldots,z_9)$
+for the vector of complementary coordinates, with
+\phantomsection\label{nt:zi}$z_i$ the coefficient of $Z_i$.
+Denote the normalized full velocity by
+\phantomsection\label{nt:Dvel}$D(s,h,z)$ and the corresponding
+field by \phantomsection\label{nt:Vfield}$V$.
+The coefficient chart is
+\begin{equation}\label{eq:chartfull}
+ \begin{split}
+ D(s,h,z)
+   &=W(2h/A^2,-s-2bh/A,1)+\sum_{i=1}^9z_iZ_i,\\
+ V&=V_m+\epsilon D(s,h,z),\qquad \epsilon>0.
+ \end{split}
+\end{equation}
+In this section $D(s,h,z)$ denotes a velocity, distinct from
+the scalar $D$ in Section~\ref{sec:trans}. The chart has an
+analytic inverse. The coefficient of the third coordinate
+velocity is $\epsilon$, and division by that coefficient
+recovers the remaining affine coordinates.
+
+Let \phantomsection\label{nt:F}$F$ be the right return
+displacement in an isolating interval of the double zero,
+divided by $\epsilon$ and normalized by the positive analytic
+factor of Lemma~\ref{lem:moments}. It is analytic through zero
+scale. We have
+\[
+ F(0,s,h,0,x_0)=h-H_s(x_0).
+\]
+We write \phantomsection\label{nt:Fsub}$F_h$ for the height
+derivative and \phantomsection\label{nt:Fx}$F_{x_0}$ and
+\phantomsection\label{nt:Fxx}$F_{x_0x_0}$ for the first and second
+derivatives in the section coordinate.
+At the chosen upper critical point,
+\[
+ F=F_{x_0}=0,\qquad F_h=1,\qquad F_{x_0x_0}>0.
+\]
+The determinant for the two equations $F=F_{x_0}=0$
+in $h,x_0$ is $F_hF_{x_0x_0}>0$.
+Thus their solution has an analytic height function
+\phantomsection\label{nt:psi}$\psi(\epsilon,s,z)$ satisfying
+\[
+ h=\psi(\epsilon,s,z),\qquad
+ \psi(0,s,0)=h_+(s).
+\]
+Shrink the parameter box and the isolating interval so that
+$F_{x_0x_0}>0$, $F_h>0$ and $F$ is positive at both
+endpoints. There is a unique critical point in the interval.
+Its value increases through zero as $h$ increases through
+$\psi$. Hence there are two simple zeros below the graph,
+one ordinary double zero on the graph, and none above.
+
+The other right zero is simple. The left zero is simple by
+Lemma~\ref{lem:left}. Both persist, and
+Corollary~\ref{cor:compact} excludes every other periodic
+orbit, uniformly in the full parameter box. A simple return
+zero is hyperbolic, since the derivative of a planar return
+map is positive and differs from one at such a zero.
+
+Take a common upper scale
+\phantomsection\label{nt:epsilon0}$\epsilon_0>0$ small enough
+for the preceding conclusions. Taking $\epsilon$ in
+$(0,\epsilon_0)$ and $(s,z)$ in a connected open box gives
+the required connected analytic hypersurface. Decreasing
+$\epsilon_0$ places it in any prescribed neighborhood of $V_m$.
+
+We prove density first for the limiting graph
+$h=\psi(0,s,z)$. Suppose a nonzero polynomial in $s,h,z$
+vanishes there. For a multi-index
+\phantomsection\label{nt:nu}$\nu=(\nu_1,\ldots,\nu_9)$
+of nonnegative integers, write
+\phantomsection\label{nt:absnu}$|\nu|=\sum_i\nu_i$ for
+its total degree and
+\phantomsection\label{nt:multi}$z^\nu=\prod_i z_i^{\nu_i}$
+for its monomial.
+If the least total degree in $z$ is
+\phantomsection\label{nt:kdegree}$k$, the terms of that
+degree have the form
+\[
+ \sum_{|\nu|=k}z^\nu P_\nu(s,h),
+\]
+where \phantomsection\label{nt:Pnu}$P_\nu(s,h)$ are
+polynomials, at least one of which is nonzero.
+
+Replace $z$ by $\delta Z$ for an arbitrary nine-vector
+\phantomsection\label{nt:Zvector}$Z$
+and a scalar \phantomsection\label{nt:delta}$\delta$.
+Take the coefficient of $\delta^k$ after substitution of
+the graph. It is
+\[
+ \sum_{|\nu|=k}Z^\nu P_\nu(s,h_+(s))=0.
+\]
+Every coefficient must vanish on the upper critical graph,
+contrary to Lemma~\ref{lem:fold}.
+
+It follows that no nonzero homogeneous polynomial on $E$
+vanishes on the limiting velocities
+\phantomsection\label{nt:limvel}$D(s,\psi(0,s,z),z)$.
+Indeed its restriction to the affine chart with third
+coordinate equal to one is a polynomial in the eleven remaining
+coordinates, recovered by the invertible affine change in
+\eqref{eq:chartfull}. Homogeneity recovers the polynomial
+from this restriction.
+
+Suppose now that an analytic germ at $V_m$ vanishes on the
+approaching hypersurface. Take its first nonzero homogeneous
+Taylor part, of degree $j$. Substitution of \eqref{eq:chartfull}
+with $h=\psi(\epsilon,s,z)$, division by $\epsilon^j$ and
+passage to zero show that this homogeneous part vanishes on
+all the limiting velocities. This is impossible.
+
+Finally, a polynomial vanishing on a relatively open nonempty
+part of the hypersurface vanishes throughout it by analytic
+continuation on its connected parameter box. The preceding
+Taylor argument applies to this polynomial. This proves all
+parts of the theorem.
+\end{proof}
+
+\begin{remark}\label{rem:slice}
+The construction with $z=0$ gives a surface in the
+three-dimensional affine space of \eqref{eq:W}. Its limiting
+graph is the transcendental graph of $h_+$. The same homogeneous
+extraction and analytic continuation prove density in that
+affine space.
+\end{remark}
+
+\section{Exact real computation and polynomial tests}
+\label{sec:decision}
+
+\subsection{Semidecision}
+
+A \phantomsection\label{nt:semi}semialgebraic set is a finite
+Boolean combination of real polynomial sign conditions.
+We allow arbitrary real coefficients. A machine
+\phantomsection\label{nt:semidecision}semidecides a set if it
+halts and accepts precisely on members, with no termination
+requirement on nonmembers. The Blum--Shub--Smale
+\phantomsection\label{nt:BSS}(BSS) model used here allows real
+constants, the four field operations and comparisons.
+
+The countable-union condition for halting sets is due to
+Blum, Shub and Smale. Kapovich
+\cite[Theorem~1.4 and Section~2]{Kap} records this condition
+and uses a boundary argument in a different decision problem.
+
+\begin{proof}[Proof of Theorem~\ref{thm:decision}]
+Take a patch of Theorem~\ref{thm:main} inside the input ball.
+Let a semialgebraic set contained in the fewer-than-four set
+be given by finitely many polynomial sign conditions.
+Delete identically zero polynomials, whose signs are fixed.
+At any point where the remaining polynomials are nonzero,
+membership is locally constant. Each patch point is approached
+by fields with four hyperbolic cycles. Thus the semialgebraic
+set can meet the patch only on the zero sets of its defining
+nonzero polynomials.
+
+By Theorem~\ref{thm:main} each of these zero sets meets the
+patch in a relatively closed set with empty interior.
+A countable union of such sets cannot cover the patch, which
+is homeomorphic to an open box and is a Baire space.
+Every patch point belongs to the fewer-than-four set and to
+the exactly-three set. Applying the same reasoning to subsets
+of the latter proves both assertions. For the affine
+space of dimension three use Remark~\ref{rem:slice}, deleting polynomials
+that vanish identically on the slice.
+
+For completeness, a fixed finite accepting path of a
+field-operation machine computes rational functions of the
+inputs. Its domain is specified by the nonvanishing of the
+denominators and the finitely many signs chosen along the
+path. Clearing denominators, with their signs accounted for,
+makes these conditions semialgebraic. There are only countably
+many finite paths, so the accepted set is a countable union
+of semialgebraic sets. A decider of the at-least-four set
+would also semidecide its complement. This proves the machine
+assertions.
+\end{proof}
+
+The argument uses exact real coefficients and the double cycles
+on the boundary. It gives no conclusion for rational inputs or
+for unbounded running time under a hyperbolicity promise.
+The open set of fields with at least four hyperbolic cycles
+is distinct from the boundary locus used in the proof.
+
+\subsection{Finite lists of polynomial tests}\label{sec:tests}
+
+We now consider finite lists of tests on the two open sides
+of the fold.
+
+Fix a number \phantomsection\label{nt:ktests}$k$ of tests and
+a nonnegative integer degree bound
+\phantomsection\label{nt:degrees}$d_i$ for test $i$,
+$1\le i\le k$. The dimension of the space of polynomials of
+degree at most $d_i$ on $E$ is
+\phantomsection\label{nt:Ni}$N_i=\binom{12+d_i}{12}$.
+Define the total interpolation capacity
+\phantomsection\label{nt:H}$H=\sum_{i=1}^k(N_i-1)$.
+
+A \phantomsection\label{nt:predictor}predictor takes the signs,
+in \phantomsection\label{nt:sign}$\{-1,0,1\}$, of $k$
+polynomials of the prescribed degree bounds and applies an
+arbitrary truth table with values two and four. Both the
+polynomials and the truth table may depend on the scale.
+
+A \phantomsection\label{nt:balls}prepared list consists of
+disjoint open balls in velocity space, with closures in the
+annulus \phantomsection\label{nt:annulus}$1/2<\|D\|<1$,
+where \phantomsection\label{nt:Dtest}$D$ denotes an arbitrary
+coefficient velocity.
+Each ball is assigned a count, two or four, such that every
+velocity in that ball has the assigned total count of hyperbolic
+periodic orbits at $V_m+\epsilon D$ for every sufficiently small
+positive $\epsilon$, with a common threshold for the list.
+Agreement in a ball means agreement with its assigned count.
+
+\begin{theorem}\label{thm:lists}
+The least length of a prepared list which forces, for every
+predictor, a ball on which the predictor is everywhere wrong
+is $2H+2$. The least length which forces a ball on which the
+set of correct answers has empty interior is $H+2$.
+
+In both cases the balls can be fixed before the scale and the
+predictor are chosen. Their images in coefficient space have
+radii proportional to $\epsilon$.
+\end{theorem}
+
+\begin{proof}
+First construct ordered evaluation points on the common
+boundary of the two sets of stable velocities. Allow positive
+scalar multiples of the limiting velocities in
+\eqref{eq:chartfull}, with the scalar restricted so that the
+norm is between $1/2$ and $1$. Every such point is in the
+closures of both open sets of velocities supplied by the
+zero-scale fold. Each strict side persists for all small
+positive scales by the proof of Theorem~\ref{thm:main}.
+
+This common boundary is Zariski dense. In fact a polynomial
+vanishing on it vanishes for an open interval of scalar
+multiples of each limiting velocity. All its homogeneous
+parts then vanish on the limiting velocities and are zero
+by the density argument of Section~\ref{sec:fold}.
+
+\medskip
+\noindent\emph{Ordered evaluations.}
+For each degree space choose a monomial basis and associate
+to a point the row of its evaluations on that basis.
+Choose successively infinitely many distinct boundary points
+so that every set of at most $N_i$ evaluation rows is
+independent in space $i$. At any finite stage, the span of
+fewer than $N_i$ previously chosen independent rows has a
+nonzero annihilating polynomial. Avoid its zero set for each
+subset and each degree space. The boundary cannot be contained
+in this finite union of proper polynomial zero sets, since
+their product would contradict density.
+
+Color increasing $N_i$-tuples by the sign of their evaluation
+determinant in space $i$. The infinite Ramsey theorem gives
+an infinite subsequence of one color. Repeating for the
+finitely many spaces gives a common subsequence on which
+all increasing maximal minors in each space have one strict
+sign.
+
+Take a finite initial part of any desired length. Move its
+points alternately into the two open count regions. The
+finitely many strict determinant inequalities persist for
+sufficiently small movements and then for arbitrary choices
+of a point in each of sufficiently small disjoint balls
+about the moved points. Shrink the balls further so their
+closures stay in the strict regions and the velocity
+annulus. Compactness and the analytic fold give a common
+positive scale threshold. This is an alternating prepared
+list.
+
+\medskip
+\noindent\emph{Sign variation.}
+The ordered-minor criterion for sign variation goes back to
+Gantmakher and Krein. Karp \cite[arXiv v3, Theorem~1.1]{Karp}
+also credits Schoenberg and Whitney for the first part of
+that theorem. We give the argument needed here, including
+the treatment of zero signs.
+
+In a polynomial space of dimension
+\phantomsection\label{nt:N}$N$, choose one point in each ball.
+A polynomial cannot have an alternating subsequence of $N+1$
+nonzero signs. Indeed the $N+1$ corresponding rows have a
+cofactor dependence with coefficients of alternating strict
+signs, up to one common sign. Evaluation against the coefficient
+vector of the polynomial would give a sum of strictly
+same-signed terms equal to zero. Thus, ignoring zeros, the
+sign sequence changes at most $N-1$ times. If there are at
+most $N$ rows, the same bound is immediate.
+
+For a nonzero test polynomial
+\phantomsection\label{nt:Ptest}$P$, choose a positive constant
+\phantomsection\label{nt:deltasign}$\delta$ so small that
+\phantomsection\label{nt:Pplus}$P+\delta$ and
+\phantomsection\label{nt:Pminus}$P-\delta$ retain all originally nonzero signs
+at the selected points and have no zero there. A transition
+between a zero and a nonzero sign changes one of these two
+binary sequences. A transition between opposite nonzero signs
+changes both. Each transition between different ternary signs
+therefore contributes at least one transition to the sum of
+the two binary transition counts. Consequently the ternary
+sequence changes at most $2(N-1)$ times. An identically zero
+polynomial contributes no changes.
+
+The truth table can change output only where some input sign
+changes. Thus the output has at most $2H$ transitions, or
+at most $H$ if the selected points avoid the zero sets of
+the nonzero tests.
+
+If all \phantomsection\label{nt:fullbound}$2H+2$ balls of
+the alternating list had a correct point, choosing one in
+each would require $2H+1$ transitions. This is impossible.
+If all \phantomsection\label{nt:openbound}$H+2$ balls had a
+nonempty open agreement set, choose in each such open set a
+point off all the nonzero polynomial zero sets. This would
+require $H+1$ transitions, again impossible.
+
+\medskip
+\noindent\emph{Sharpness for an everywhere-wrong ball.}
+Consider any prepared list of length at most $2H+1$.
+At most $H$ balls carry the minority label. Choose one generic
+point in each ball and distribute the minority points among
+the tests, assigning at most $N_i-1$ points to test $i$.
+
+The choices can be made so that within each degree space
+every required collection of at most $N_i$ evaluations is
+independent. To see this, evaluation functionals on an open
+ball span the full dual space, since a polynomial zero on the
+ball is zero everywhere. One can therefore choose independent
+evaluations successively in any prescribed balls. Failure of
+any of the finitely many rank conditions is a proper algebraic
+condition on the product of the balls.
+
+For each test choose a polynomial vanishing at its assigned
+points and nonzero at all the majority points. Each additional
+vanishing condition is a proper linear subspace of the space
+of polynomials satisfying the assigned conditions. A finite
+union of such subspaces does not exhaust it. Unused tests can
+be constant and nonzero. The rule that returns the minority
+label when some test is zero and the majority label otherwise
+is correct somewhere in every ball. If there is only one
+label, a constant rule suffices.
+
+\medskip
+\noindent\emph{Sharpness for empty interior of agreement.}
+For a nonempty list of length at most $H+1$, reserve one ball
+and assign the remaining balls among the tests with capacities
+$N_i-1$. Choose a point in each ball. We require a simple
+zero of the assigned polynomial at every assigned point and
+nonvanishing of all other polynomials there, as well as
+nonvanishing at the reserved point.
+
+Here are the additional rank conditions for simple zeros.
+For a positive degree space, evaluation and differentiation
+in a fixed nonzero coordinate direction at a point are
+independent, as witnessed by a constant and an affine
+polynomial. These two functionals can be extended by
+evaluations in any prescribed remaining open balls until the
+dimension is exhausted. The required independence for each
+assigned point and its derivative is therefore a nonempty
+open algebraic rank condition. The finitely many such
+conditions and the evaluation conditions hold simultaneously
+for generic choices of points.
+
+In the space of polynomials vanishing on its assigned points,
+each forbidden extra zero and each vanishing directional
+derivative now imposes a proper linear condition. Avoiding
+this finite union supplies the required polynomials.
+At each assigned point just its own test changes sign
+transversely, while all the other signs are locally constant.
+
+Use the parity of the number of negative signs on the nonzero
+sign vectors to choose the output, fixing the overall choice
+so that the reserved point is classified correctly.
+Assign arbitrary outputs to the remaining sign vectors.
+There is an open agreement set about the reserved point.
+At each assigned point both outputs occur on nonempty open
+subsets of the corresponding ball, so there too some open
+subset is classified correctly. This proves the second sharp
+bound.
+
+When $H=0$ all tests are constant. A list with two different
+labels is necessary and sufficient for both properties.
+Finally the affine bijection $D\mapsto V_m+\epsilon D$
+preserves polynomial degree in both directions for
+$\epsilon>0$. This transfers the proof to coefficient space
+even when the tests are chosen separately at each scale.
+\end{proof}
+
+\begin{corollary}\label{cor:affine}
+For one polynomial test of degree at most one, the least
+list sizes are 26 and 14.
+\end{corollary}
+
+\begin{proof}
+Here \phantomsection\label{nt:None}$N_1=\binom{13}{12}=13$
+and $H=12$.
+\end{proof}
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item Does a patch with the properties of Theorem~\ref{thm:main} exist
+for parameters $1<m\le3$? The proof uses that the initial slope
+$S'(0)=(1-2d)(2-2d)/4$ in Section~\ref{sec:right} is positive, which
+holds only for $d<1/2$, that is for $m>3$. At $m=3$ the coefficient
+vanishes, which is the case of the two period annuli studied by
+Liu \cite{Liu}.
+\item Is there a hypersurface patch of quadratic fields across which the
+number of limit cycles changes from three to five? The construction
+here starts from two centers and reaches the counts of
+Theorem~\ref{thm:main}, and no quadratic field with five limit cycles
+is known.
+\item Can a BSS machine decide whether there are at least four limit
+cycles when all periodic orbits of the input are promised to be
+hyperbolic? The proof of Theorem~\ref{thm:decision} uses fields with a
+double cycle, which such a promise excludes.
+\item Is the set of quadratic fields with rational coefficients and at
+least four limit cycles decidable in the Turing model? The argument
+uses real coefficients on a hypersurface and says nothing about rational
+inputs.
+\item Is there an o-minimal expansion of the real field in which the set
+of quadratic fields with at least four limit cycles is definable?
+Theorem~\ref{thm:decision} shows that this set is not semialgebraic but
+does not place it in any larger tame structure.
+\end{enumerate}
+
+\section*{Acknowledgments}
+
+This work is part of the Math Brain project \cite{MBrepo,MBpaper} and uses the
+Brain framework \cite{Brain} to organize arguments and checks. Claude
+(Anthropic) and Codex (OpenAI) were used as described in the declaration
+below. The Math Brain research atlas is available at
+\url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Code and data availability}
+
+The proofs use no data and no computation. The source of the paper is available at
+\url{https://github.com/yspennstate/two-versus-four-limit-cycles}. The
+research method is documented in the Math Brain repository at
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\section*{Funding}
+
+This work was supported by the European Research Council (ERC) under the
+European Union's Horizon Europe research and innovation program (grant
+agreement No.~101041711). It was also supported by Convex Nexus Capital, by
+the Israel Science Foundation (grant 4101/25), and by Axia through the BRAG
+Research Partnership. Computational resources were provided in part by
+Google Cloud through its education credits program (credit 530550103). The use of Claude in this work was supported by Anthropic through its AI for Science program.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Convex Nexus Capital and has a management role
+at Convex Nexus Capital. Convex Nexus Capital is included in the funding
+declaration.
+
+\section*{\large Declaration of generative AI use}
+
+The results build on the work of Ilyashenko \cite{I} on multiple cycles, of Yu
+and Han \cite{YH} on perturbations of fields with two centers, and of
+Mar\'in and Villadelprat \cite{MV} on hemicycles.
+OpenAI Codex agents using GPT-6.3 Astra at high reasoning effort found and proved the theorems and
+wrote the text and the table of notation. A separate Codex agent examined the
+proofs.
+Claude Opus 5.6 (Anthropic) checked the first integral, the
+divergence formula, the first coefficients of the moment series and the logical steps of the
+density and decision arguments, compared the results with further
+literature, and revised the introduction and the end matter.
+Claude Sonnet 5.6 (Anthropic) checked the slope condition behind the
+first open problem and added the open problems and the reference to
+\cite{Sh}.
+The author chose the direction of the Math Brain project.
+No formal proof assistant was used.
+The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+
+\bibitem{CLP}
+B. Coll, C. Li and R. Prohens,
+\emph{Limit cycles for a quadratic perturbation of a quadratic
+polynomial system},
+XXI Congreso de Ecuaciones Diferenciales y Aplicaciones,
+XI Congreso de Matem\'atica Aplicada,
+Ciudad Real, 21--25 September 2009, pp.~1--4,
+\url{https://matematicas.uclm.es/cedya09/archive/textos/149_Coll-B.pdf}.
+
+\bibitem{CLPfull}
+B. Coll, C. Li and R. Prohens,
+\emph{Quadratic perturbations of a class of quadratic reversible systems
+with two centers}, Discrete Contin. Dyn. Syst. \textbf{24} (2009), no.~3, 699--729,
+\url{https://doi.org/10.3934/dcds.2009.24.699}.
+
+\bibitem{CW}
+L. S. Chen and M. S. Wang,
+\emph{The relative position, and the number, of limit cycles of a quadratic
+differential system},
+Acta Math. Sinica \textbf{22} (1979), 751--758.
+
+\bibitem{GZ}
+D. S. Gra\c{c}a and N. Zhong,
+\emph{Computing the exact number of periodic orbits for planar flows},
+Trans. Amer. Math. Soc. \textbf{375} (2022), no.~8, 5491--5538,
+\url{https://doi.org/10.1090/tran/8644}.
+
+\bibitem{I}
+Yu. S. Ilyashenko,
+\emph{The nonalgebraic character of the manifold of differential
+equations with rational right-hand sides and with multiple
+limit cycles},
+Math. USSR-Sb. \textbf{12} (1970), no.~3, 453--457,
+doi:10.1070/SM1970v012n03ABEH000930,
+\url{https://www.mathnet.ru/eng/sm3521}.
+
+\bibitem{Kap}
+M. Kapovich,
+\emph{Discreteness is undecidable},
+Internat. J. Algebra Comput. \textbf{26} (2016), no.~3,
+467--472,
+\url{https://doi.org/10.1142/S0218196716500193}.
+
+\bibitem{Karp}
+S. N. Karp,
+\emph{Sign variation, the Grassmannian, and total positivity},
+J. Combin. Theory Ser. A \textbf{145} (2017), 308--339,
+\url{https://doi.org/10.1016/j.jcta.2016.08.003}.
+Preprint arXiv:1503.05622v3 (2016),
+\url{https://arxiv.org/abs/1503.05622v3}.
+
+\bibitem{Liu}
+C. Liu,
+\emph{The cyclicity of period annuli of a class of quadratic reversible systems
+with two centers}, J. Differential Equations \textbf{252} (2012), no.~10, 5260--5273,
+\url{https://doi.org/10.1016/j.jde.2012.02.005}.
+
+\bibitem{MV}
+D. Mar\'in and J. Villadelprat,
+\emph{The cyclicity of hyperbolic hemicycles},
+J. Differential Equations \textbf{433} (2025), article~113281,
+\url{https://doi.org/10.1016/j.jde.2025.113281}.
+Preprint arXiv:2501.16924v1 (2025),
+\url{https://arxiv.org/abs/2501.16924v1}.
+
+\bibitem{Perko}
+L. M. Perko,
+\emph{Homoclinic loop and multiple limit cycle bifurcation surfaces},
+Trans. Amer. Math. Soc. \textbf{344} (1994), no.~1, 101--130,
+\url{https://doi.org/10.1090/S0002-9947-1994-1227092-6}.
+
+\bibitem{Shi}
+S. L. Shi,
+\emph{A concrete example of the existence of four limit cycles for plane
+quadratic systems},
+Sci. Sinica \textbf{23} (1980), 153--158.
+
+\bibitem{Sh}
+Y. Shmalo,
+\emph{Defining the exponential function by counting limit cycles of
+quadratic vector fields},
+Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.25811328}.
+
+\bibitem{YH}
+P. Yu and M. Han,
+\emph{Four limit cycles from perturbing quadratic integrable
+systems by quadratic polynomials},
+Internat. J. Bifur. Chaos Appl. Sci. Engrg.
+\textbf{22} (2012), no.~10, article~1250254, 28~pp.,
+\url{https://doi.org/10.1142/S0218127412502549}.
+Preprint arXiv:1002.1055v1 (2010),
+\url{https://arxiv.org/abs/1002.1055v1}.
+
+\bibitem{MBrepo}
+Y. Shmalo, \emph{Math research brain}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MBpaper}
+Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent
+mathematical research}, 2026,
+\url{https://doi.org/10.5281/zenodo.24156239}.
+
+\bibitem{Brain}
+Y. Shmalo, \emph{Brain Framework}, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}
+
+{\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.45}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}%
+>{\raggedright\arraybackslash}p{0.43\textwidth}%
+>{\raggedright\arraybackslash}p{0.135\textwidth}%
+>{\raggedright\arraybackslash}p{0.14\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+\endhead
+$m$ & Fixed real parameter greater than three & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[nt:m]{page~\pageref*{nt:m}}\\[4pt]
+$b$ & Reference coefficient $3/(3m+1)$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[nt:b]{page~\pageref*{nt:b}}\\[4pt]
+$C$ & Reference coefficient $mb$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[nt:C]{page~\pageref*{nt:C}}\\[4pt]
+$A$ & Reference coefficient $(m+1)b$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[nt:A]{page~\pageref*{nt:A}}\\[4pt]
+$r$ & Exponent $m/(m+1)$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[nt:r]{page~\pageref*{nt:r}}\\[4pt]
+$d$ & Moment parameter $2/(m+1)$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[nt:d]{page~\pageref*{nt:d}}\\[4pt]
+$(x,y)$ & Original planar coordinates & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[nt:xy]{page~\pageref*{nt:xy}}\\[4pt]
+$V_m$ & Reference quadratic vector field & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[nt:Vm]{page~\pageref*{nt:Vm}}\\[4pt]
+$(0,0)$ & Right center of the reference field & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[nt:rightcenter]{page~\pageref*{nt:rightcenter}}\\[4pt]
+$(-1/b,0)$ & Left center of the reference field & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[nt:leftcenter]{page~\pageref*{nt:leftcenter}}\\[4pt]
+$\bar x$ & Hemicycle coordinate $Ay/2$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[nt:barx]{page~\pageref*{nt:barx}}\\[4pt]
+$\bar y$ & Hemicycle coordinate $(1+Ax)/2$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[nt:bary]{page~\pageref*{nt:bary}}\\[4pt]
+$a_0$ & Hemicycle parameter $-2r$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[nt:a0]{page~\pageref*{nt:a0}}\\[4pt]
+$b_0$ & Hemicycle parameter $d$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[nt:b0]{page~\pageref*{nt:b0}}\\[4pt]
+$K_1$ & Parameter region of \cite[Theorem~C]{MV} & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[nt:K1]{page~\pageref*{nt:K1}}\\[4pt]
+$\ell$ & Parameter $a_0$ in the comparison with \cite{CLP} & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[nt:ell]{page~\pageref*{nt:ell}}\\[4pt]
+$k$ & Parameter $b_0-1$ in the comparison with \cite{CLP} & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[nt:kclp]{page~\pageref*{nt:kclp}}\\[4pt]
+$\mathbb R$ & Field of real numbers & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:real]{page~\pageref*{nt:real}}\\[4pt]
+$x^2$ & Pure quadratic monomial in $x$ & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:xsquare]{page~\pageref*{nt:xsquare}}\\[4pt]
+$E$ & Space of planar fields of degree at most two & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:E]{page~\pageref*{nt:E}}\\[4pt]
+$\mathbb R^{12}$ & Coefficient coordinates on $E$ & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:R12]{page~\pageref*{nt:R12}}\\[4pt]
+$\|\cdot\|$ & Euclidean norm & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:norm]{page~\pageref*{nt:norm}}\\[4pt]
+$(i,j)$ & Counts in right-left order & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:counts]{page~\pageref*{nt:counts}}\\[4pt]
+$W$ & Linear family of perturbation velocities & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:W]{page~\pageref*{nt:W}}\\[4pt]
+$\mathbb R^3$ & Velocity parameter space with coordinates $(a,u,v)$ & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:R3]{page~\pageref*{nt:R3}}\\[4pt]
+$a$ & Common linear coefficient of the velocity & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:a]{page~\pageref*{nt:a}}\\[4pt]
+$u$ & First quadratic velocity parameter & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:u]{page~\pageref*{nt:u}}\\[4pt]
+$v$ & Second quadratic velocity parameter, normalized to one & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:v]{page~\pageref*{nt:v}}\\[4pt]
+$V_m+W(\mathbb R^3)$ & Three-dimensional affine slice & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:slice]{page~\pageref*{nt:slice}}\\[4pt]
+$W_1$ & First component of $W$ & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:W1]{page~\pageref*{nt:W1}}\\[4pt]
+$W_2$ & Second component of $W$ & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:W2]{page~\pageref*{nt:W2}}\\[4pt]
+$p$ & Complementary exponent $1-r=b/A$ & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:p]{page~\pageref*{nt:p}}\\[4pt]
+$B$ & First-moment coefficient $u+Ab\,a$ & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:B]{page~\pageref*{nt:B}}\\[4pt]
+$D_0$ & Splitting coefficient $v+(3m+1)B$ & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:D0]{page~\pageref*{nt:D0}}\\[4pt]
+$A^2$ & Squared reference coefficient & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:Asquare]{page~\pageref*{nt:Asquare}}\\[4pt]
+$h$ & Height parameter $A^2a/2$ & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:h]{page~\pageref*{nt:h}}\\[4pt]
+$s$ & Slope parameter $-B$ & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:s]{page~\pageref*{nt:s}}\\[4pt]
+$I$ & First integral $A^2(x^2+y^2)|1+Ax|^{-2r}$ & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:I]{page~\pageref*{nt:I}}\\[4pt]
+$\mu$ & Integrating factor $|1+Ax|^{-2r}/(1+Ax)$ & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:mu]{page~\pageref*{nt:mu}}\\[4pt]
+$\nabla$ & Planar gradient & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:grad]{page~\pageref*{nt:grad}}\\[4pt]
+$T$ & Regular level of $I$ in one half-plane & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:T]{page~\pageref*{nt:T}}\\[4pt]
+$\epsilon$ & Perturbation scale & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:epsilon]{page~\pageref*{nt:epsilon}}\\[4pt]
+$\operatorname{div}$ & Planar divergence & \hyperref[sec:model]{Section~\ref*{sec:model}} & \hyperref[nt:div]{page~\pageref*{nt:div}}\\[4pt]
+$q$ & Scaled horizontal coordinate $Ax$ & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:q]{page~\pageref*{nt:q}}\\[4pt]
+$\zeta$ & Horizontal disk coordinate $q(1+q)^{-r}$ & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:zeta]{page~\pageref*{nt:zeta}}\\[4pt]
+$\eta$ & Vertical disk coordinate $Ay(1+q)^{-r}$ & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:eta]{page~\pageref*{nt:eta}}\\[4pt]
+$\zeta^2$ & Squared horizontal disk coordinate & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:zetasquare]{page~\pageref*{nt:zetasquare}}\\[4pt]
+$\eta^2$ & Squared vertical disk coordinate & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:etasquare]{page~\pageref*{nt:etasquare}}\\[4pt]
+$t$ & Right moment variable $T/4$ & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:t]{page~\pageref*{nt:t}}\\[4pt]
+$t$ & Time along the saddle passage & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:tpass]{page~\pageref*{nt:tpass}}\\[4pt]
+$\langle\cdot\rangle_t$ & Uniform mean on the disk of squared radius $4t$ & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:average]{page~\pageref*{nt:average}}\\[4pt]
+$q(\zeta)$ & Inverse of the function sending $q$ to $q(1+q)^{-r}$ & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:qinv]{page~\pageref*{nt:qinv}}\\[4pt]
+$K$ & Positive moment weight $(1+q)^{2r-1}/(1+pq)$ & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:K]{page~\pageref*{nt:K}}\\[4pt]
+$X$ & First moment, the mean of $(\zeta^2+3\eta^2)K/4$ & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:X]{page~\pageref*{nt:X}}\\[4pt]
+$Y$ & Second moment, the mean of $\zeta^2K/4$ & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:Y]{page~\pageref*{nt:Y}}\\[4pt]
+$n$ & Positive moment-series index & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:n]{page~\pageref*{nt:n}}\\[4pt]
+$t^n$ & Degree-$n$ moment-series monomial & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:tn]{page~\pageref*{nt:tn}}\\[4pt]
+$c_n$ & Product coefficient of $t^{n-1}$ in $X'$ & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:cn]{page~\pageref*{nt:cn}}\\[4pt]
+Empty product & Product over an empty set of indices equals one & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:empty]{page~\pageref*{nt:empty}}\\[4pt]
+$L(\alpha)$ & Coefficient ratio $(\alpha-1/2)/(\alpha+1)$ & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:Ln]{page~\pageref*{nt:Ln}}\\[4pt]
+$j$ & Nonnegative Taylor degree & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:jcoeff]{page~\pageref*{nt:jcoeff}}\\[4pt]
+$J$ & Analytic function in coefficient extraction & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:Jcoeff]{page~\pageref*{nt:Jcoeff}}\\[4pt]
+$[z^j]$ & Extraction of a Taylor coefficient & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:coeff]{page~\pageref*{nt:coeff}}\\[4pt]
+$\gamma$ & Real upper binomial parameter & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:gamma]{page~\pageref*{nt:gamma}}\\[4pt]
+$\binom{\gamma}{j}$ & Generalized binomial coefficient & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:binom]{page~\pageref*{nt:binom}}\\[4pt]
+$\zeta^{2n-2}$ & Power used to extract a coefficient of $K$ & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:zetapowerlow]{page~\pageref*{nt:zetapowerlow}}\\[4pt]
+$\zeta^{2n}$ & Even power in the disk moments & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:zetapower]{page~\pageref*{nt:zetapower}}\\[4pt]
+$\theta$ & Polar angle in the disk & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:theta]{page~\pageref*{nt:theta}}\\[4pt]
+$\theta$ & Interpolation variable in $[0,1]$ & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:thetaint]{page~\pageref*{nt:thetaint}}\\[4pt]
+$X'$ & Derivative of the first moment & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:Xprime]{page~\pageref*{nt:Xprime}}\\[4pt]
+$Y'$ & Derivative of the second moment & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:Yprime]{page~\pageref*{nt:Yprime}}\\[4pt]
+$S$ & Moment slope $Y'/X'$ & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:S]{page~\pageref*{nt:S}}\\[4pt]
+$S'$ & Derivative of the moment slope in $t$ & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:Sprime]{page~\pageref*{nt:Sprime}}\\[4pt]
+$z$ & Arcsine integration variable & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:zarcsine]{page~\pageref*{nt:zarcsine}}\\[4pt]
+$z^2$ & Squared arcsine coordinate & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:zsquare]{page~\pageref*{nt:zsquare}}\\[4pt]
+$\pi$ & Circle constant in the arcsine density & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:pi]{page~\pageref*{nt:pi}}\\[4pt]
+$g$ & Derivative multiple $tX'(t)$ & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:g]{page~\pageref*{nt:g}}\\[4pt]
+$c_1$ & First coefficient, equal to one & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:c1]{page~\pageref*{nt:c1}}\\[4pt]
+$c_2$ & Second coefficient $(1-2d)(2-2d)$ & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:c2]{page~\pageref*{nt:c2}}\\[4pt]
+$U$ & Positive variable $(1+q)^{-1/(m+1)}$ in the tail calculation & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:U]{page~\pageref*{nt:U}}\\[4pt]
+$U^{m+1}$ & Reciprocal of $1+q$ & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:Upower]{page~\pageref*{nt:Upower}}\\[4pt]
+$\sim$ & Quotient tending to one & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:asym]{page~\pageref*{nt:asym}}\\[4pt]
+$\alpha$ & Growth exponent $(m+1)/(2m)$ & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:alpha]{page~\pageref*{nt:alpha}}\\[4pt]
+$\kappa$ & Positive leading coefficient of $X'$ at infinity & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:kappa]{page~\pageref*{nt:kappa}}\\[4pt]
+$\mathbb C$ & Field of complex numbers & \hyperref[sec:right]{Section~\ref*{sec:right}} & \hyperref[nt:complex]{page~\pageref*{nt:complex}}\\[4pt]
+$e$ & Complementary parameter $2-d$ & \hyperref[sec:trans]{Section~\ref*{sec:trans}} & \hyperref[nt:e]{page~\pageref*{nt:e}}\\[4pt]
+$D$ & Exponential coefficient base $d^de^e$ & \hyperref[sec:trans]{Section~\ref*{sec:trans}} & \hyperref[nt:D]{page~\pageref*{nt:D}}\\[4pt]
+$\Gamma$ & Euler gamma function & \hyperref[sec:trans]{Section~\ref*{sec:trans}} & \hyperref[nt:Gamma]{page~\pageref*{nt:Gamma}}\\[4pt]
+$O(\cdot)$ & Bound up to a constant factor & \hyperref[sec:trans]{Section~\ref*{sec:trans}} & \hyperref[nt:O]{page~\pageref*{nt:O}}\\[4pt]
+$e^{3/2}$ & Stirling denominator factor $(2-d)^{3/2}$ & \hyperref[sec:trans]{Section~\ref*{sec:trans}} & \hyperref[nt:epower]{page~\pageref*{nt:epower}}\\[4pt]
+$n^{-2}$ & Error order in the coefficient expansion & \hyperref[sec:trans]{Section~\ref*{sec:trans}} & \hyperref[nt:nminus]{page~\pageref*{nt:nminus}}\\[4pt]
+$t_0$ & Complex boundary point $D^{-1}\exp(-i\pi d)$ & \hyperref[sec:trans]{Section~\ref*{sec:trans}} & \hyperref[nt:t0]{page~\pageref*{nt:t0}}\\[4pt]
+$i$ & Imaginary unit & \hyperref[sec:trans]{Section~\ref*{sec:trans}} & \hyperref[nt:imag]{page~\pageref*{nt:imag}}\\[4pt]
+$\rho$ & Radial parameter tending to one from below & \hyperref[sec:trans]{Section~\ref*{sec:trans}} & \hyperref[nt:rho]{page~\pageref*{nt:rho}}\\[4pt]
+$X_*$ & Finite radial limit of $X$ at $t_0$ & \hyperref[sec:trans]{Section~\ref*{sec:trans}} & \hyperref[nt:Xstar]{page~\pageref*{nt:Xstar}}\\[4pt]
+$w$ & Left coordinate $-(1+Ax)$ & \hyperref[sec:left]{Section~\ref*{sec:left}} & \hyperref[nt:w]{page~\pageref*{nt:w}}\\[4pt]
+$Q$ & Left turning-point function $(1+w)w^{-r}$ & \hyperref[sec:left]{Section~\ref*{sec:left}} & \hyperref[nt:Q]{page~\pageref*{nt:Q}}\\[4pt]
+$Q^2$ & Squared turning level $Q(w)^2$ & \hyperref[sec:left]{Section~\ref*{sec:left}} & \hyperref[nt:Qsquare]{page~\pageref*{nt:Qsquare}}\\[4pt]
+$Q(m)$ & Minimum value $(1+m)m^{-r}$ & \hyperref[sec:left]{Section~\ref*{sec:left}} & \hyperref[nt:Qmin]{page~\pageref*{nt:Qmin}}\\[4pt]
+$w^{-2-r}$ & Weight in the left flux integral & \hyperref[sec:left]{Section~\ref*{sec:left}} & \hyperref[nt:wpower]{page~\pageref*{nt:wpower}}\\[4pt]
+$P$ & Quadratic polynomial in the left flux & \hyperref[sec:left]{Section~\ref*{sec:left}} & \hyperref[nt:P]{page~\pageref*{nt:P}}\\[4pt]
+$P(0)$ & Negative value $D_0$ & \hyperref[sec:left]{Section~\ref*{sec:left}} & \hyperref[nt:P0]{page~\pageref*{nt:P0}}\\[4pt]
+$P(m)$ & Positive value $(m+1)^2(v+B)$ & \hyperref[sec:left]{Section~\ref*{sec:left}} & \hyperref[nt:Pm]{page~\pageref*{nt:Pm}}\\[4pt]
+$w_-$ & Inverse branch of $Q$ below $m$ & \hyperref[sec:left]{Section~\ref*{sec:left}} & \hyperref[nt:wminus]{page~\pageref*{nt:wminus}}\\[4pt]
+$w_+$ & Inverse branch of $Q$ above $m$ & \hyperref[sec:left]{Section~\ref*{sec:left}} & \hyperref[nt:wplus]{page~\pageref*{nt:wplus}}\\[4pt]
+$J$ & Paired density of the left return variation & \hyperref[sec:left]{Section~\ref*{sec:left}} & \hyperref[nt:density]{page~\pageref*{nt:density}}\\[4pt]
+$\lambda$ & Full coefficient increment from $V_m$ & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:lambda]{page~\pageref*{nt:lambda}}\\[4pt]
+$W'$ & Nearby velocity in the full coefficient space & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:Wprime]{page~\pageref*{nt:Wprime}}\\[4pt]
+$\operatorname{tr}'_R$ & Moving right trace derivative $2a$ & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:traceR]{page~\pageref*{nt:traceR}}\\[4pt]
+$\operatorname{tr}'_L$ & Moving left trace derivative $-(B+v)/(b^2m)$ & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:traceL]{page~\pageref*{nt:traceL}}\\[4pt]
+$\tau$ & Trace of a linear focus & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:tau]{page~\pageref*{nt:tau}}\\[4pt]
+$\Omega$ & Modulus of the imaginary part of a focus eigenvalue & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:Omega]{page~\pageref*{nt:Omega}}\\[4pt]
+$U$ & Expanding coordinate in the saddle box & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:Us]{page~\pageref*{nt:Us}}\\[4pt]
+$V$ & Contracting coordinate in the saddle box & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:Vs]{page~\pageref*{nt:Vs}}\\[4pt]
+$B_1$ & Smooth contraction rate after the time change & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:B1]{page~\pageref*{nt:B1}}\\[4pt]
+$\beta$ & Common positive lower bound on $B_1$ & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:beta]{page~\pageref*{nt:beta}}\\[4pt]
+$z$ & Incoming saddle coordinate at $V=1$ & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:zpass]{page~\pageref*{nt:zpass}}\\[4pt]
+$\omega$ & Incoming distance, taken as reciprocal exterior distance & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:omega]{page~\pageref*{nt:omega}}\\[4pt]
+$k(\omega,\lambda)$ & Positive factor in $z=\omega k(\omega,\lambda)$ & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:k]{page~\pageref*{nt:k}}\\[4pt]
+$\omega^\beta$ & Uniform saddle decay factor & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:omegapower]{page~\pageref*{nt:omegapower}}\\[4pt]
+$V_{\rm out}$ & Contracting coordinate at the saddle exit & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:Vout]{page~\pageref*{nt:Vout}}\\[4pt]
+$\log(1/z)$ & Passage time in the normalized saddle box & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:passagetime]{page~\pageref*{nt:passagetime}}\\[4pt]
+$R$ & Logarithmic sensitivity $\partial_\lambda\log V$ at fixed $z$ & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:R]{page~\pageref*{nt:R}}\\[4pt]
+$\partial_\lambda$ & Derivative in the coefficient increment & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:partial]{page~\pageref*{nt:partial}}\\[4pt]
+$c$ & Uniform constant in the bound for $R$ & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:cpass]{page~\pageref*{nt:cpass}}\\[4pt]
+$F_+$ & Forward meeting coordinate on the middle section & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:Fplus]{page~\pageref*{nt:Fplus}}\\[4pt]
+$F_-$ & Backward meeting coordinate on the middle section & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:Fminus]{page~\pageref*{nt:Fminus}}\\[4pt]
+$F_\pm$ & Forward and backward half-return maps & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:Fpm]{page~\pageref*{nt:Fpm}}\\[4pt]
+$\xi$ & Compactification coordinate $x/y$ & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:xi]{page~\pageref*{nt:xi}}\\[4pt]
+$\zeta_1$ & Compactification coordinate $1/y$ & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:zeta1]{page~\pageref*{nt:zeta1}}\\[4pt]
+$\xi^2$ & Squared chart coordinate $x^2/y^2$ & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:xisquare]{page~\pageref*{nt:xisquare}}\\[4pt]
+$1+Ax=0$ & Reference transverse separatrix & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:separator]{page~\pageref*{nt:separator}}\\[4pt]
+$b_1$ & Positive expanding rate before changing time & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:b1]{page~\pageref*{nt:b1}}\\[4pt]
+$b_2$ & Positive contracting rate before changing time & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:b2]{page~\pageref*{nt:b2}}\\[4pt]
+$s_+$ & Separatrix intercept for the forward passage & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:splus]{page~\pageref*{nt:splus}}\\[4pt]
+$s_-$ & Separatrix intercept for the backward passage & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:sminus]{page~\pageref*{nt:sminus}}\\[4pt]
+$s_\pm$ & Corresponding separatrix intercepts & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:spm]{page~\pageref*{nt:spm}}\\[4pt]
+$Z$ & First variation of $1+Ax$ along a separatrix & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:Z]{page~\pageref*{nt:Z}}\\[4pt]
+$(y^2+A^{-2})^{-\frac1{2r}}$ &
+Integrating factor in the splitting equation & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:splitfactor]{page~\pageref*{nt:splitfactor}}\\[4pt]
+$(y^2+A^{-2})^{-1-\frac1{2r}}$ &
+Weight for the splitting derivative & \hyperref[sec:global]{Section~\ref*{sec:global}} & \hyperref[nt:splitweight]{page~\pageref*{nt:splitweight}}\\[4pt]
+$x_0$ & Right section coordinate $X(t)$ & \hyperref[sec:fold]{Section~\ref*{sec:fold}} & \hyperref[nt:x0]{page~\pageref*{nt:x0}}\\[4pt]
+$f$ & Function determined by $f(X(t))=Y(t)$ & \hyperref[sec:fold]{Section~\ref*{sec:fold}} & \hyperref[nt:f]{page~\pageref*{nt:f}}\\[4pt]
+$H_s$ & Height function $sx_0-f(x_0)$ & \hyperref[sec:fold]{Section~\ref*{sec:fold}} & \hyperref[nt:Hs]{page~\pageref*{nt:Hs}}\\[4pt]
+$M$ & Attained global maximum of $S$ & \hyperref[sec:fold]{Section~\ref*{sec:fold}} & \hyperref[nt:M]{page~\pageref*{nt:M}}\\[4pt]
+$x_*$ & Chosen maximizer of $S$ & \hyperref[sec:fold]{Section~\ref*{sec:fold}} & \hyperref[nt:xstar]{page~\pageref*{nt:xstar}}\\[4pt]
+$H_M$ & Height function at slope $M$ & \hyperref[sec:fold]{Section~\ref*{sec:fold}} & \hyperref[nt:HM]{page~\pageref*{nt:HM}}\\[4pt]
+$h_*$ & Limiting height $H_M(x_*)$ & \hyperref[sec:fold]{Section~\ref*{sec:fold}} & \hyperref[nt:hstar]{page~\pageref*{nt:hstar}}\\[4pt]
+$h_+$ & Upper critical height of $H_s$ & \hyperref[sec:fold]{Section~\ref*{sec:fold}} & \hyperref[nt:hplus]{page~\pageref*{nt:hplus}}\\[4pt]
+$h_-$ & Lower critical height of $H_s$ & \hyperref[sec:fold]{Section~\ref*{sec:fold}} & \hyperref[nt:hminus]{page~\pageref*{nt:hminus}}\\[4pt]
+$Z_i$ & Complementary coefficient velocity, $1\le i\le9$ & \hyperref[sec:fold]{Section~\ref*{sec:fold}} & \hyperref[nt:Zi]{page~\pageref*{nt:Zi}}\\[4pt]
+$z$ & Vector of nine complementary coordinates & \hyperref[sec:fold]{Section~\ref*{sec:fold}} & \hyperref[nt:z]{page~\pageref*{nt:z}}\\[4pt]
+$z_i$ & Coefficient of $Z_i$ in the velocity chart & \hyperref[sec:fold]{Section~\ref*{sec:fold}} & \hyperref[nt:zi]{page~\pageref*{nt:zi}}\\[4pt]
+$D(s,h,z)$ & Normalized full coefficient velocity & \hyperref[sec:fold]{Section~\ref*{sec:fold}} & \hyperref[nt:Dvel]{page~\pageref*{nt:Dvel}}\\[4pt]
+$V$ & Perturbed field $V_m+\epsilon D(s,h,z)$ & \hyperref[sec:fold]{Section~\ref*{sec:fold}} & \hyperref[nt:Vfield]{page~\pageref*{nt:Vfield}}\\[4pt]
+$F$ & Normalized right displacement divided by scale & \hyperref[sec:fold]{Section~\ref*{sec:fold}} & \hyperref[nt:F]{page~\pageref*{nt:F}}\\[4pt]
+$F_h$ & Partial derivative of $F$ in the height & \hyperref[sec:fold]{Section~\ref*{sec:fold}} & \hyperref[nt:Fsub]{page~\pageref*{nt:Fsub}}\\[4pt]
+$F_{x_0}$ & First derivative of $F$ in the section coordinate & \hyperref[sec:fold]{Section~\ref*{sec:fold}} & \hyperref[nt:Fx]{page~\pageref*{nt:Fx}}\\[4pt]
+$F_{x_0x_0}$ & Second derivative of $F$ in the section coordinate & \hyperref[sec:fold]{Section~\ref*{sec:fold}} & \hyperref[nt:Fxx]{page~\pageref*{nt:Fxx}}\\[4pt]
+$\psi$ & Analytic height of the fold & \hyperref[sec:fold]{Section~\ref*{sec:fold}} & \hyperref[nt:psi]{page~\pageref*{nt:psi}}\\[4pt]
+$\epsilon_0$ & Common upper scale for the fold construction & \hyperref[sec:fold]{Section~\ref*{sec:fold}} & \hyperref[nt:epsilon0]{page~\pageref*{nt:epsilon0}}\\[4pt]
+$\nu$ & Nine-component multi-index & \hyperref[sec:fold]{Section~\ref*{sec:fold}} & \hyperref[nt:nu]{page~\pageref*{nt:nu}}\\[4pt]
+$|\nu|$ & Total degree $\nu_1+\cdots+\nu_9$ & \hyperref[sec:fold]{Section~\ref*{sec:fold}} & \hyperref[nt:absnu]{page~\pageref*{nt:absnu}}\\[4pt]
+$z^\nu$ & Multi-index monomial $z_1^{\nu_1}\cdots z_9^{\nu_9}$ & \hyperref[sec:fold]{Section~\ref*{sec:fold}} & \hyperref[nt:multi]{page~\pageref*{nt:multi}}\\[4pt]
+$k$ & Least total degree in the complementary coordinates & \hyperref[sec:fold]{Section~\ref*{sec:fold}} & \hyperref[nt:kdegree]{page~\pageref*{nt:kdegree}}\\[4pt]
+$P_\nu$ & Polynomial coefficient of $z^\nu$ & \hyperref[sec:fold]{Section~\ref*{sec:fold}} & \hyperref[nt:Pnu]{page~\pageref*{nt:Pnu}}\\[4pt]
+$Z$ & Arbitrary vector in the substitution $z=\delta Z$ & \hyperref[sec:fold]{Section~\ref*{sec:fold}} & \hyperref[nt:Zvector]{page~\pageref*{nt:Zvector}}\\[4pt]
+$\delta$ & Scalar for extracting the least homogeneous part & \hyperref[sec:fold]{Section~\ref*{sec:fold}} & \hyperref[nt:delta]{page~\pageref*{nt:delta}}\\[4pt]
+$D(s,\psi(0,s,z),z)$ & Limiting velocity on the fold & \hyperref[sec:fold]{Section~\ref*{sec:fold}} & \hyperref[nt:limvel]{page~\pageref*{nt:limvel}}\\[4pt]
+Semialgebraic & Finite Boolean combination of polynomial sign conditions & \hyperref[sec:decision]{Section~\ref*{sec:decision}} & \hyperref[nt:semi]{page~\pageref*{nt:semi}}\\[4pt]
+Semidecision & Acceptance precisely on members, with possible nontermination elsewhere & \hyperref[sec:decision]{Section~\ref*{sec:decision}} & \hyperref[nt:semidecision]{page~\pageref*{nt:semidecision}}\\[4pt]
+BSS & Exact real field-operation computation model & \hyperref[sec:decision]{Section~\ref*{sec:decision}} & \hyperref[nt:BSS]{page~\pageref*{nt:BSS}}\\[4pt]
+$k$ & Number of polynomial tests & \hyperref[sec:tests]{Section~\ref*{sec:tests}} & \hyperref[nt:ktests]{page~\pageref*{nt:ktests}}\\[4pt]
+$d_i$ & Nonnegative degree bound for test $i$ & \hyperref[sec:tests]{Section~\ref*{sec:tests}} & \hyperref[nt:degrees]{page~\pageref*{nt:degrees}}\\[4pt]
+$N_i$ & Dimension of the space of polynomials on $E$ of degree at most $d_i$ & \hyperref[sec:tests]{Section~\ref*{sec:tests}} & \hyperref[nt:Ni]{page~\pageref*{nt:Ni}}\\[4pt]
+$H$ & Total interpolation capacity, the sum of $N_i-1$ over all $k$ tests & \hyperref[sec:tests]{Section~\ref*{sec:tests}} & \hyperref[nt:H]{page~\pageref*{nt:H}}\\[4pt]
+Predictor & Polynomial signs followed by a truth table with outputs two and four & \hyperref[sec:tests]{Section~\ref*{sec:tests}} & \hyperref[nt:predictor]{page~\pageref*{nt:predictor}}\\[4pt]
+$\{-1,0,1\}$ & Ternary polynomial sign convention & \hyperref[sec:tests]{Section~\ref*{sec:tests}} & \hyperref[nt:sign]{page~\pageref*{nt:sign}}\\[4pt]
+Prepared list & Disjoint labeled balls stable at all sufficiently small positive scales & \hyperref[sec:tests]{Section~\ref*{sec:tests}} & \hyperref[nt:balls]{page~\pageref*{nt:balls}}\\[4pt]
+$1/2<\|D\|<1$ & Velocity annulus containing the closed balls & \hyperref[sec:tests]{Section~\ref*{sec:tests}} & \hyperref[nt:annulus]{page~\pageref*{nt:annulus}}\\[4pt]
+$D$ & Arbitrary coefficient velocity in a prepared list & \hyperref[sec:tests]{Section~\ref*{sec:tests}} & \hyperref[nt:Dtest]{page~\pageref*{nt:Dtest}}\\[4pt]
+$N$ & Dimension of one polynomial space in the sign argument & \hyperref[sec:tests]{Section~\ref*{sec:tests}} & \hyperref[nt:N]{page~\pageref*{nt:N}}\\[4pt]
+$P$ & Nonzero polynomial undergoing the binary sign comparison & \hyperref[sec:tests]{Section~\ref*{sec:tests}} & \hyperref[nt:Ptest]{page~\pageref*{nt:Ptest}}\\[4pt]
+$\delta$ & Positive sign-preserving perturbation at selected points & \hyperref[sec:tests]{Section~\ref*{sec:tests}} & \hyperref[nt:deltasign]{page~\pageref*{nt:deltasign}}\\[4pt]
+$P+\delta$ & Positive shift resolving zero signs & \hyperref[sec:tests]{Section~\ref*{sec:tests}} & \hyperref[nt:Pplus]{page~\pageref*{nt:Pplus}}\\[4pt]
+$P-\delta$ & Negative shift resolving zero signs & \hyperref[sec:tests]{Section~\ref*{sec:tests}} & \hyperref[nt:Pminus]{page~\pageref*{nt:Pminus}}\\[4pt]
+$2H+2$ & Sharp list length forcing an everywhere-wrong ball & \hyperref[sec:tests]{Section~\ref*{sec:tests}} & \hyperref[nt:fullbound]{page~\pageref*{nt:fullbound}}\\[4pt]
+$H+2$ & Sharp list length forcing agreement with empty interior & \hyperref[sec:tests]{Section~\ref*{sec:tests}} & \hyperref[nt:openbound]{page~\pageref*{nt:openbound}}\\[4pt]
+$N_1$ & Dimension $13$ for one affine test & \hyperref[sec:tests]{Section~\ref*{sec:tests}} & \hyperref[nt:None]{page~\pageref*{nt:None}}\\[4pt]
+\bottomrule
+\end{longtable}
+}
+
+\end{document}
